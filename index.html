@@ -1,0 +1,765 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rivadeneira Traverse Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* Layout: the brief on the desk, the record at your elbow. A sticky caption bar; the brief's own PDF pages in one
+   column; a highlighted cite opens that record page in a side panel (wide screens) or a full-screen sheet (phones). */
+:root {
+  --desk: #E6E9EE;
+  --bar: #F8F9FB;
+  --paper: #FFFFFF;
+  --ink: #161E2A;
+  --muted: #586273;
+  --line: #CBD2DB;
+  --accent: #1D4A84;
+  --accent-ink: #FFFFFF;
+  --tab: #EADBB0;
+  --tab-ink: #3A2F14;
+  --danger: #A3261B;
+  --scrim: rgba(9, 13, 19, 0.5);
+  --shadow: 0 1px 2px rgba(22, 30, 42, 0.14), 0 6px 18px rgba(22, 30, 42, 0.08);
+  /* these sit on white paper in both themes */
+  --hl: rgba(255, 210, 0, 0.45);
+  --hl-strong: rgba(255, 180, 0, 0.8);
+  --hl-solid: #FFE27A;
+  --on-paper: #161E2A;
+  --jump: rgba(29, 74, 132, 0.07);
+  --jump-strong: rgba(29, 74, 132, 0.2);
+  --ring: #1D4A84;
+  --f-display: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --f-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gap: 14px;
+  --top: 57px;
+  --vw: min(46vw, 760px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk: #0F131A; --bar: #161B23; --ink: #E4E9F0; --muted: #9AA4B3; --line: #2C3441;
+    --accent: #8FB5EA; --accent-ink: #0D141F; --tab: #5C4B22; --tab-ink: #F7ECCC; --danger: #FF8C7C;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 8px 22px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --desk: #0F131A; --bar: #161B23; --ink: #E4E9F0; --muted: #9AA4B3; --line: #2C3441;
+  --accent: #8FB5EA; --accent-ink: #0D141F; --tab: #5C4B22; --tab-ink: #F7ECCC; --danger: #FF8C7C;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 8px 22px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--desk); color: var(--ink); font: 15px/1.5 var(--f-ui); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bar); }
+button, input { font: inherit; color: inherit; }
+button { -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+
+/* caption bar */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
+  display: flex; align-items: center; gap: 12px;
+  padding-block: 9px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--bar); border-bottom: 1px solid var(--line);
+}
+.title { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.title h1 { margin: 0; font: 600 17px/1.25 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title h1 .long { display: none; }
+.title p { margin: 0; font-size: 12px; line-height: 1.35; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tools { position: relative; display: flex; align-items: center; gap: 8px; flex: none; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: transparent; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.solid { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:disabled { opacity: 0.45; cursor: default; border-color: var(--line); }
+.btn:focus-visible, .icon:focus-visible, .vol:focus-visible, .linkish:focus-visible, .quick button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pageno { font-family: var(--f-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.caret { font-size: 11px; opacity: 0.7; }
+.wide-only { display: none; }
+@media (min-width: 560px) { .title h1 .long { display: inline; } .title h1 .short { display: none; } }
+@media (min-width: 760px) { .wide-only { display: inline-flex; } }
+@media (max-width: 559px) { .title p { display: none; } }
+
+/* go-to popover */
+.pop {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 35;
+  width: min(330px, calc(100vw - 32px));
+  display: grid; gap: 12px; padding: 14px;
+  background: var(--bar); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+}
+.pop form { display: flex; gap: 8px; }
+.pop label { display: grid; gap: 4px; flex: 1; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.field {
+  min-height: 38px; width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--desk); font: 500 15px var(--f-mono); font-variant-numeric: tabular-nums;
+}
+.field:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.pop form .btn { align-self: end; }
+.msg { min-height: 1.2em; margin: 0; font-size: 12.5px; color: var(--danger); }
+.quick { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.quick button {
+  display: flex; justify-content: space-between; gap: 12px; width: 100%;
+  padding: 8px 6px; border: 0; border-radius: 6px; background: transparent; text-align: left; cursor: pointer;
+}
+.quick button:hover { background: var(--desk); }
+.quick .pg { font-family: var(--f-mono); color: var(--muted); }
+
+/* the desk and the brief's pages */
+.desk {
+  padding-block: 16px 120px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.note { max-width: 860px; margin: 0 auto 16px; display: grid; gap: 4px; font-size: 14px; }
+.note p { margin: 0; }
+.note .key { color: var(--muted); font-size: 13px; }
+.swatch { font: 500 13px var(--f-mono); background: var(--hl-solid); color: var(--on-paper); padding: 1px 4px; border-radius: 2px; }
+.note.err p:first-child { color: var(--danger); font-weight: 600; }
+.scroller { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pages { width: var(--page-w, 860px); margin-inline: auto; display: flex; flex-direction: column; gap: var(--gap); }
+.page { position: relative; flex: none; width: 100%; height: var(--page-h, 1113px); background: var(--paper); box-shadow: var(--shadow); }
+.page canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ph { position: absolute; inset: 0; display: grid; place-items: center; font: 500 13px var(--f-mono); color: #98A1AD; }
+.layer { position: absolute; inset: 0; }
+.cite {
+  position: absolute; margin: 0; padding: 0; border: 0; border-radius: 2px; cursor: pointer;
+  background: var(--hl); mix-blend-mode: multiply;
+}
+.cite::after { content: ""; position: absolute; inset: -4px -2px; }
+.cite:hover, .cite.on { background: var(--hl-strong); }
+.cite:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.jump { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 3px; cursor: pointer; background: var(--jump); }
+.jump:hover, .jump:focus-visible { background: var(--jump-strong); outline: none; }
+.jump.fn { background: transparent; }
+.jump.fn:hover, .jump.fn:focus-visible { background: var(--jump); }
+.flash { animation: flash 1.2s ease-out 1; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--accent), var(--shadow); } to { box-shadow: var(--shadow); } }
+
+/* brief zoom */
+.zoom {
+  position: fixed; z-index: 25;
+  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; padding: 2px;
+  background: var(--bar); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow);
+}
+.zoom button { width: 44px; height: 40px; border: 0; border-radius: 999px; background: transparent; font-size: 21px; line-height: 1; cursor: pointer; }
+.zoom button:hover { background: var(--desk); }
+.zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.zoom button:disabled { opacity: 0.35; cursor: default; }
+.zoom output { min-width: 50px; text-align: center; font: 500 13px var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* record viewer: full-screen sheet on phones, side panel on wide screens */
+.viewer {
+  position: fixed; inset: 0; z-index: 40;
+  display: flex; flex-direction: column; background: var(--bar);
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body.viewer-open:not(.split) .zoom { display: none; }
+.v-head, .v-cited, .v-foot {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.v-head { display: flex; align-items: center; gap: 10px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.tab {
+  flex: none; padding: 5px 10px; border-radius: 6px;
+  background: var(--tab); color: var(--tab-ink); font: 500 15px/1.2 var(--f-mono); font-variant-numeric: tabular-nums;
+}
+.v-title { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.v-title strong { font-size: 15px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-title span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icon {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px;
+  border: 1px solid var(--line); border-radius: 8px; background: transparent; font-size: 22px; line-height: 1; cursor: pointer;
+}
+.icon:hover { border-color: var(--accent); }
+.v-cited { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; padding-block: 8px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.v-cited code { font: 500 13px var(--f-mono); background: var(--hl-solid); color: var(--on-paper); padding: 1px 5px; border-radius: 2px; }
+.linkish { padding: 0; border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.v-body { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px; background: var(--desk); -webkit-overflow-scrolling: touch; }
+.v-page { position: relative; margin-inline: auto; background: var(--paper); box-shadow: var(--shadow); }
+.v-page canvas { display: block; width: 100%; height: 100%; }
+.v-status { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px; padding: 24px; text-align: center; font-size: 14px; color: var(--muted); pointer-events: none; }
+.v-status.err { color: var(--danger); pointer-events: auto; }
+.v-foot { display: grid; gap: 8px; padding-block: 10px; border-top: 1px solid var(--line); }
+.v-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.v-count { min-width: 0; text-align: center; font: 500 13.5px var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-go { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.v-go label { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.v-go .field { width: 6.5em; }
+.v-zoom { display: flex; gap: 6px; }
+.v-zoom .icon { width: 38px; height: 38px; font-size: 20px; }
+.v-zoom .icon:disabled { opacity: 0.35; cursor: default; }
+.v-msg { margin: 0; font-size: 12.5px; color: var(--danger); text-align: center; }
+@media (min-width: 1100px) {
+  .viewer {
+    inset: calc(var(--top) + env(safe-area-inset-top, 0px)) 0 0 auto; width: var(--vw);
+    padding-top: 0; border-left: 1px solid var(--line); z-index: 28;
+  }
+  body.split .desk { margin-right: var(--vw); }
+  body.split .zoom { right: calc(var(--vw) + 16px); }
+}
+
+/* record list */
+.sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: var(--scrim); }
+.sheet-card {
+  width: min(560px, 100%); max-height: min(86vh, 900px); overflow: auto; overscroll-behavior: contain;
+  padding-top: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--bar); border-radius: 14px 14px 0 0;
+}
+@media (min-width: 700px) { .sheet { align-items: center; } .sheet-card { border-radius: 14px; } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.sheet-head h2 { margin: 0; font: 600 19px/1.25 var(--f-display); text-wrap: balance; }
+.sheet p.lead { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.sheet h3 { margin: 14px 0 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.vol {
+  display: grid; grid-template-columns: 4.6em 1fr auto; align-items: baseline; gap: 2px 12px;
+  width: 100%; padding: 10px 6px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; cursor: pointer;
+}
+.vol:hover { background: var(--desk); }
+.vol .code { font: 500 14px var(--f-mono); }
+.vol .what { min-width: 0; font-weight: 600; }
+.vol .meta { font: 400 12.5px var(--f-mono); color: var(--muted); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+</style>
+
+<header class="topbar" id="topbar">
+  <div class="title">
+    <h1><span class="long">Amended Traverse Brief</span><span class="short">Traverse Brief</span></h1>
+    <p>Rivadeneira v. Gramp, Warden &middot; D.N.J. Civil Action No. 21-01455</p>
+  </div>
+  <div class="tools">
+    <button class="btn wide-only" id="contents-btn" type="button">Contents</button>
+    <button class="btn" id="page-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pop">
+      <span class="pageno" id="pageno">Cover</span><span class="caret" aria-hidden="true">&#9662;</span>
+    </button>
+    <button class="btn solid" id="record-btn" type="button">Record</button>
+    <div class="pop" id="pop" hidden>
+      <form id="goto-form" autocomplete="off">
+        <label for="goto-input">Go to brief page
+          <input class="field" id="goto-input" inputmode="text" placeholder="45 or xiv" enterkeyhint="go">
+        </label>
+        <button class="btn solid" type="submit">Go</button>
+      </form>
+      <p class="msg" id="goto-msg" role="status"></p>
+      <ul class="quick" id="quick"></ul>
+    </div>
+  </div>
+</header>
+
+<main class="desk" id="desk">
+  <section class="note" id="note">
+    <p>Every record cite is highlighted, like <span class="swatch">Pa571</span>. Tap one to open that page of the record. Page numbers in the Table of Contents and Table of Authorities take you to that page.</p>
+    <p class="key">Pa = Petitioner&rsquo;s Appendix &middot; Ra = Respondent&rsquo;s Appendix &middot; 1T&ndash;12T = transcripts &middot; Exhibits A&ndash;E = Exhibit Book. The full list is under Record.</p>
+  </section>
+  <div class="scroller" id="scroller">
+    <div class="pages" id="pages"></div>
+  </div>
+</main>
+
+<div class="zoom" id="zoom" role="group" aria-label="Zoom the brief">
+  <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+  <output id="zval" aria-live="polite">100%</output>
+  <button type="button" id="zin" aria-label="Zoom in">+</button>
+</div>
+
+<aside class="viewer" id="viewer" hidden aria-label="Record page" aria-modal="false">
+  <div class="v-head">
+    <span class="tab" id="v-tab">&nbsp;</span>
+    <div class="v-title"><strong id="v-name">&nbsp;</strong><span id="v-sub">&nbsp;</span></div>
+    <button class="icon" id="v-close" type="button" aria-label="Close the record page">&times;</button>
+  </div>
+  <p class="v-cited" id="v-cited" hidden></p>
+  <div class="v-body" id="v-body">
+    <div class="v-page" id="v-page"></div>
+    <div class="v-status" id="v-status" role="status"></div>
+  </div>
+  <div class="v-foot">
+    <div class="v-row">
+      <button class="btn" id="v-prev" type="button">&lsaquo; Prev</button>
+      <span class="v-count" id="v-count"></span>
+      <button class="btn" id="v-next" type="button">Next &rsaquo;</button>
+    </div>
+    <div class="v-row">
+      <form class="v-go" id="v-go" autocomplete="off">
+        <label for="v-num" id="v-num-label">Go to</label>
+        <input class="field" id="v-num" inputmode="numeric" enterkeyhint="go">
+        <button class="btn" type="submit">Go</button>
+      </form>
+      <div class="v-zoom" role="group" aria-label="Zoom the record page">
+        <button class="icon" id="v-zout" type="button" aria-label="Zoom out">&minus;</button>
+        <button class="icon" id="v-zin" type="button" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <p class="v-msg" id="v-msg" role="status" hidden></p>
+  </div>
+</aside>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <h2 id="sheet-title">The record</h2>
+      <button class="icon" id="sheet-close" type="button" aria-label="Close the record list">&times;</button>
+    </div>
+    <p class="lead">Open any volume and page through it.</p>
+    <div id="vols"></div>
+  </div>
+</div>
+
+<script type="application/json" id="brief-data">{"w":612.0,"h":792.0,"labels":[null,"i","ii","iii","iv","v","vi","vii","viii","ix","x","xi","xii","xiii","xiv","xv","xvi","xvii","xviii","xix","xx","xxi","xxii","xxiii","xxiv","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59","60","61","62","63","64","65","66","67","68","69","70","71","72","73","74","75","76","77","78","79","80","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96","97","98","99","100","101","102","103","104","105","106","107","108","109","110","111","112","113","114","115","116","117","118","119","120","121","122","123","124","125","126","127","128","129","130","131","132","133","134","135","136","137","138","139","140","141","142","143","144","145","146","147","148","149","150","151","152","153","154","155","156","157","158","159","160","161","162","163","164","165","166","167","168","169","170","171","172","173","174","175","176","177","178","179","180","181","182","183","184","185","186","187","188","189","190","191","192","193","194","195","196","197","198","199","200","201","202","203","204","205","206","207","208","209","210","211","212","213","214"],"files":{"pa1":{"kind":"Pa","path":"record/pa/book-1.pdf","name":"Petitioner’s Appendix, Book 1","short":"Pa Book 1","sub":"Pa1–Pa200","first":1,"skip":10,"pages":212},"pa2":{"kind":"Pa","path":"record/pa/book-2.pdf","name":"Petitioner’s Appendix, Book 2","short":"Pa Book 2","sub":"Pa201–Pa400","first":201,"skip":10,"pages":212},"pa3":{"kind":"Pa","path":"record/pa/book-3.pdf","name":"Petitioner’s Appendix, Book 3","short":"Pa Book 3","sub":"Pa401–Pa600","first":401,"skip":10,"pages":212},"pa4":{"kind":"Pa","path":"record/pa/book-4.pdf","name":"Petitioner’s Appendix, Book 4","short":"Pa Book 4","sub":"Pa601–Pa800","first":601,"skip":10,"pages":212},"pa5":{"kind":"Pa","path":"record/pa/book-5.pdf","name":"Petitioner’s Appendix, Book 5","short":"Pa Book 5","sub":"Pa801–Pa1000","first":801,"skip":10,"pages":212},"pa6":{"kind":"Pa","path":"record/pa/book-6.pdf","name":"Petitioner’s Appendix, Book 6","short":"Pa Book 6","sub":"Pa1001–Pa1200","first":1001,"skip":10,"pages":212},"pa7":{"kind":"Pa","path":"record/pa/book-7.pdf","name":"Petitioner’s Appendix, Book 7","short":"Pa Book 7","sub":"Pa1201–Pa1269","first":1201,"skip":10,"pages":81},"t1":{"kind":"T","path":"record/t/1T.pdf","name":"1T · Motions","short":"1T","sub":"Aug. 16, 2011","first":1,"skip":0,"pages":62},"t2":{"kind":"T","path":"record/t/2T.pdf","name":"2T · Rule 104 Hearing","short":"2T","sub":"Sept. 20, 2011","first":1,"skip":0,"pages":55},"t3":{"kind":"T","path":"record/t/3T.pdf","name":"3T · Trial","short":"3T","sub":"Sept. 27, 2011","first":1,"skip":0,"pages":157},"t4":{"kind":"T","path":"record/t/4T.pdf","name":"4T · Trial","short":"4T","sub":"Sept. 28, 2011","first":1,"skip":0,"pages":140},"t5":{"kind":"T","path":"record/t/5T.pdf","name":"5T · Trial","short":"5T","sub":"Sept. 29, 2011","first":1,"skip":0,"pages":184},"t6":{"kind":"T","path":"record/t/6T.pdf","name":"6T · Trial","short":"6T","sub":"Oct. 4, 2011","first":1,"skip":0,"pages":145},"t7":{"kind":"T","path":"record/t/7T.pdf","name":"7T · Trial and Verdict","short":"7T","sub":"Oct. 5, 2011","first":1,"skip":0,"pages":152},"t8":{"kind":"T","path":"record/t/8T.pdf","name":"8T · Hearing on Motion for New Trial","short":"8T","sub":"Feb. 3, 2012","first":1,"skip":0,"pages":23},"t9":{"kind":"T","path":"record/t/9T.pdf","name":"9T · Sentencing","short":"9T","sub":"Feb. 17, 2012","first":1,"skip":0,"pages":19},"t10":{"kind":"T","path":"record/t/10T.pdf","name":"10T · PCR Hearing","short":"10T","sub":"Feb. 1, 2018","first":1,"skip":0,"pages":80},"t11":{"kind":"T","path":"record/t/11T.pdf","name":"11T · PCR Hearing","short":"11T","sub":"Aug. 8, 2019","first":1,"skip":0,"pages":74},"t12":{"kind":"T","path":"record/t/12T.pdf","name":"12T · PCR Hearing","short":"12T","sub":"Sept. 12, 2019","first":1,"skip":0,"pages":40},"ra1":{"kind":"Ra","path":"record/ra/ra-1-200.pdf","name":"Respondent’s Appendix","short":"Ra1–Ra200","sub":"Ra1–Ra200","first":1,"skip":0,"pages":200},"ra201":{"kind":"Ra","path":"record/ra/ra-201-400.pdf","name":"Respondent’s Appendix","short":"Ra201–Ra400","sub":"Ra201–Ra400","first":201,"skip":0,"pages":200},"ra401":{"kind":"Ra","path":"record/ra/ra-401-600.pdf","name":"Respondent’s Appendix","short":"Ra401–Ra600","sub":"Ra401–Ra600","first":401,"skip":0,"pages":200},"ra601":{"kind":"Ra","path":"record/ra/ra-601-800.pdf","name":"Respondent’s Appendix","short":"Ra601–Ra800","sub":"Ra601–Ra800","first":601,"skip":0,"pages":200},"ra801":{"kind":"Ra","path":"record/ra/ra-801-996.pdf","name":"Respondent’s Appendix","short":"Ra801–Ra996","sub":"Ra801–Ra996","first":801,"skip":0,"pages":196},"ex":{"kind":"Ex","path":"record/ex/Exhibit_Book_Cover_and_Index.pdf","segs":[["record/ex/Exhibit_Book_Cover_and_Index.pdf",1,2],["record/ex/Exhibit_A_part1.pdf",3,55],["record/ex/Exhibit_A_part2.pdf",56,108],["record/ex/Exhibit_A_part3.pdf",109,161],["record/ex/Exhibit_B.pdf",162,179],["record/ex/Exhibit_C.pdf",180,187],["record/ex/Exhibit_D.pdf",188,197],["record/ex/Exhibit_E.pdf",198,211]],"name":"Exhibit Book","short":"Exhibit Book","sub":"Exhibits A–E","first":1,"skip":0,"labels":["Exhibit Book cover","Exhibit Book index","Exh. A-1","Exh. A-2","Exh. A-3","Exh. A-4","Exh. A-5","Exh. A-6","Exh. A-7","Exh. A-8","Exh. A-9","Exh. A-10","Exh. A-11","Exh. A-12","Exh. A-13","Exh. A-14","Exh. A-15","Exh. A-16","Exh. A-17","Exh. A-18","Exh. A-19","Exh. A-20","Exh. A-21","Exh. A-22","Exh. A-23","Exh. A-24","Exh. A-25","Exh. A-26","Exh. A-27","Exh. A-28","Exh. A-29","Exh. A-30","Exh. A-31","Exh. A-32","Exh. A-33","Exh. A-34","Exh. A-35","Exh. A-36","Exh. A-37","Exh. A-38","Exh. A-39","Exh. A-40","Exh. A-41","Exh. A-42","Exh. A-43","Exh. A-44","Exh. A-45","Exh. A-46","Exh. A-47","Exh. A-48","Exh. A-49","Exh. A-50","Exh. A-51","Exh. A-52","Exh. A-53","Exh. A-54","Exh. A-55","Exh. A-56","Exh. A-57","Exh. A-58","Exh. A-59","Exh. A-60","Exh. A-61","Exh. A-62","Exh. A-63","Exh. A-64","Exh. A-65","Exh. A-66","Exh. A-67","Exh. A-68","Exh. A-69","Exh. A-70","Exh. A-71","Exh. A-72","Exh. A-73","Exh. A-74","Exh. A-75","Exh. A-76","Exh. A-77","Exh. A-78","Exh. A-79","Exh. A-80","Exh. A-81","Exh. A-82","Exh. A-83","Exh. A-84","Exh. A-85","Exh. A-86","Exh. A-87","Exh. A-88","Exh. A-89","Exh. A-90","Exh. A-91","Exh. A-92","Exh. A-93","Exh. A-94","Exh. A-95","Exh. A-96","Exh. A-97","Exh. A-98","Exh. A-99","Exh. A-100","Exh. A-101","Exh. A-102","Exh. A-103","Exh. A-104","Exh. A-105","Exh. A-106","Exh. A-107","Exh. A-108","Exh. A-109","Exh. A-110","Exh. A-111","Exh. A-112","Exh. A-113","Exh. A-114","Exh. A-115","Exh. A-116","Exh. A-117","Exh. A-118","Exh. A-119","Exh. A-120","Exh. A-121","Exh. A-122","Exh. A-123","Exh. A-124","Exh. A-125","Exh. A-126","Exh. A-127","Exh. A-128","Exh. A-129","Exh. A-130","Exh. A-131","Exh. A-132","Exh. A-133","Exh. A-134","Exh. A-135","Exh. A-136","Exh. A-137","Exh. A-138","Exh. A-139","Exh. A-140","Exh. A-141","Exh. A-142","Exh. A-143","Exh. A-144","Exh. A-145","Exh. A-146","Exh. A-147","Exh. A-148","Exh. A-149","Exh. A-150","Exh. A-151","Exh. A-152","Exh. A-153","Exh. A-154","Exh. A-155","Exh. A-156","Exh. A-157","Exh. A-158","Exh. A-159","Exh. B-1","Exh. B-2","Exh. B-3","Exh. B-4","Exh. B-5","Exh. B-6","Exh. B-7","Exh. B-8","Exh. B-9","Exh. B-10","Exh. B-11","Exh. B-12","Exh. B-13","Exh. B-14","Exh. B-15","Exh. B-16","Exh. B-17","Exh. B-18","Exh. C-1","Exh. C-2","Exh. C-3","Exh. C-4","Exh. C-5","Exh. C-6","Exh. C-7","Exh. C-8","Exh. D-1","Exh. D-2","Exh. D-3","Exh. D-4","Exh. D-5","Exh. D-6","Exh. D-7","Exh. D-8","Exh. D-9","Exh. D-10","Exh. E-1","Exh. E-2","Exh. E-3","Exh. E-4","Exh. E-5","Exh. E-6","Exh. E-7","Exh. E-8","Exh. E-9","Exh. E-10","Exh. E-11","Exh. E-12","Exh. E-13","Exh. E-14"],"notes":["","","NIST IR 8503 (excerpts), May 2024 (tab page)","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST report page 113","NIST report page 114","NIST report page 115","NIST report page 116","NIST report page 117","NIST report page 118","NIST report page 119","NIST report page 120","NIST report page 121","NIST report page 122","NIST report page 123","NIST report page 124","NIST report page 125","NIST report page 126","NIST report page 127","NIST report page 128","NIST report page 129","NIST report page 130","NIST report page 131","NIST report page 132","NIST report page 133","NIST report page 134","NIST report page 135","NIST report page 136","NIST report page 137","NIST report page 138","NIST report page 139","NIST report page 140","NIST report page 141","NIST report page 142","NIST report page 143","NIST report page 144","NIST report page 145","NIST report page 146","NIST report page 147","NIST report page 148","NIST report page 149","NIST report page 150","NIST report page 151","NIST report page 152","NIST report page 153","NIST report page 154","NIST report page 155","NIST report page 156","NIST report page 157","NIST report page 158","NIST report page 159","NIST report page 160","NIST report page 161","NIST report page 162","NIST report page 163","NIST report page 164","NIST report page 165","NIST report page 166","NIST report page 167","NIST report page 168","NIST report page 169","NIST report page 170","NIST report page 171","NIST report page 172","NIST report page 173","NIST report page 174","NIST report page 175","NIST report page 176","NIST report page 177","NIST report page 178","NIST report page 179","NIST report page 180","NIST report page 181","NIST report page 182","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","NIST IR 8503 (excerpts), May 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024 (tab page)","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","Criminal Legal News, J.D. Schmidt, Dec. 15, 2024","The Justice Gap, Peter Gill, Jan. 27, 2017 (tab page)","The Justice Gap, Peter Gill, Jan. 27, 2017","The Justice Gap, Peter Gill, Jan. 27, 2017","The Justice Gap, Peter Gill, Jan. 27, 2017","The Justice Gap, Peter Gill, Jan. 27, 2017","The Justice Gap, Peter Gill, Jan. 27, 2017","The Justice Gap, Peter Gill, Jan. 27, 2017","The Justice Gap, Peter Gill, Jan. 27, 2017","The Guardian, Nicola Davis, Oct. 2, 2017 (tab page)","The Guardian, Nicola Davis, Oct. 2, 2017","The Guardian, Nicola Davis, Oct. 2, 2017","The Guardian, Nicola Davis, Oct. 2, 2017","The Guardian, Nicola Davis, Oct. 2, 2017","The Guardian, Nicola Davis, Oct. 2, 2017","The Guardian, Nicola Davis, Oct. 2, 2017","The Guardian, Nicola Davis, Oct. 2, 2017","The Guardian, Nicola Davis, Oct. 2, 2017","The Guardian, Nicola Davis, Oct. 2, 2017","Criminal Legal News, Steve Horn, Oct. 14, 2019 (tab page)","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019","Criminal Legal News, Steve Horn, Oct. 14, 2019"],"parts":{"A":[3,3,161,"NIST IR 8503 (excerpts), May 2024"],"B":[162,162,179,"Criminal Legal News, J.D. Schmidt, Dec. 15, 2024"],"C":[180,180,187,"The Justice Gap, Peter Gill, Jan. 27, 2017"],"D":[188,188,197,"The Guardian, Nicola Davis, Oct. 2, 2017"],"E":[198,198,211,"Criminal Legal News, Steve Horn, Oct. 14, 2019"]},"pages":211}},"cites":[[14,[[152.2,106.7,178.2,122.2]],"pa1",11,"Pa 1"],[14,[[196.9,106.7,236.9,122.2]],"pa1",210,"Pa 200"],[14,[[515.6,132.8,540.1,148.3]],"pa1",11,"Pa 1"],[14,[[515.6,155.9,540.1,171.4]],"pa1",14,"Pa 4"],[14,[[515.6,179.0,540.1,194.5]],"pa1",15,"Pa 5"],[14,[[515.6,202.1,540.1,217.6]],"pa1",16,"Pa 6"],[14,[[515.6,225.2,540.1,240.7]],"pa1",17,"Pa 7"],[14,[[515.6,248.3,540.1,263.8]],"pa1",18,"Pa 8"],[14,[[515.6,271.4,540.1,286.9]],"pa1",19,"Pa 9"],[14,[[508.6,294.5,540.1,310.0]],"pa1",31,"Pa 21"],[14,[[508.6,317.6,540.1,333.1]],"pa1",42,"Pa 32"],[14,[[508.6,340.7,540.1,356.2]],"pa1",50,"Pa 40"],[14,[[501.6,363.8,540.1,379.3]],"pa1",143,"Pa 133"],[14,[[501.6,386.9,540.1,402.4]],"pa1",150,"Pa 140"],[14,[[501.6,410.0,540.1,425.5]],"pa1",178,"Pa 168"],[14,[[157.6,440.1,197.6,455.6]],"pa2",11,"Pa 201"],[14,[[216.3,440.1,256.3,455.6]],"pa2",210,"Pa 400"],[14,[[501.6,466.2,540.1,481.7]],"pa2",11,"Pa 201"],[14,[[501.6,489.3,540.1,504.8]],"pa2",45,"Pa 235"],[14,[[501.6,512.4,540.1,527.9]],"pa2",56,"Pa 246"],[14,[[501.6,535.5,540.1,551.0]],"pa2",86,"Pa 276"],[14,[[501.6,558.6,540.1,574.1]],"pa2",113,"Pa 303"],[14,[[501.6,581.7,540.1,597.2]],"pa2",134,"Pa 324"],[14,[[501.6,604.8,540.1,620.3]],"pa2",150,"Pa 340"],[14,[[501.6,627.9,540.1,643.4]],"pa2",190,"Pa 380"],[14,[[163.0,658.0,203.1,673.5]],"pa3",11,"Pa 401"],[14,[[221.7,658.0,261.8,673.5]],"pa3",210,"Pa 600"],[14,[[501.6,684.1,540.1,699.6]],"pa3",11,"Pa 401"],[15,[[501.6,72.6,540.1,88.1]],"pa3",64,"Pa 454"],[15,[[501.6,95.7,540.1,111.2]],"pa3",68,"Pa 458"],[15,[[501.6,118.8,540.1,134.3]],"pa3",73,"Pa 463"],[15,[[501.6,141.9,540.1,157.4]],"pa3",76,"Pa 466"],[15,[[501.6,165.0,540.1,180.5]],"pa3",84,"Pa 474"],[15,[[501.6,188.1,540.1,203.6]],"pa3",99,"Pa 489"],[15,[[501.6,211.2,540.1,226.7]],"pa3",117,"Pa 507"],[15,[[501.6,234.3,540.1,249.8]],"pa3",124,"Pa 514"],[15,[[501.6,273.5,540.1,289.0]],"pa3",129,"Pa 519"],[15,[[501.6,312.7,540.1,328.2]],"pa3",136,"Pa 526"],[15,[[501.6,351.9,540.1,367.4]],"pa3",137,"Pa 527"],[15,[[501.6,391.1,540.1,406.6]],"pa3",139,"Pa 529"],[15,[[501.6,430.3,540.1,445.8]],"pa3",140,"Pa 530"],[15,[[501.6,469.5,540.1,485.0]],"pa3",142,"Pa 532"],[15,[[501.6,508.7,540.1,524.2]],"pa3",143,"Pa 533"],[15,[[501.6,547.9,540.1,563.4]],"pa3",147,"Pa 537"],[15,[[501.6,571.0,540.1,586.5]],"pa3",148,"Pa 538"],[15,[[501.6,610.2,540.1,625.7]],"pa3",149,"Pa 539"],[15,[[501.6,633.3,540.1,648.8]],"pa3",150,"Pa 540"],[15,[[501.6,672.5,540.1,688.0]],"pa3",151,"Pa 541"],[16,[[501.6,88.7,540.1,104.2]],"pa3",153,"Pa 543"],[16,[[501.6,127.9,540.1,143.4]],"pa3",154,"Pa 544"],[16,[[501.6,167.1,540.1,182.6]],"pa3",155,"Pa 545"],[16,[[501.6,206.3,540.1,221.8]],"pa3",156,"Pa 546"],[16,[[501.6,245.5,540.1,261.0]],"pa3",157,"Pa 547"],[16,[[501.6,284.7,540.1,300.2]],"pa3",158,"Pa 548"],[16,[[501.6,323.9,540.1,339.4]],"pa3",159,"Pa 549"],[16,[[501.6,363.1,540.1,378.6]],"pa3",160,"Pa 550"],[16,[[501.6,402.3,540.1,417.8]],"pa3",161,"Pa 551"],[16,[[501.6,441.5,540.1,457.0]],"pa3",162,"Pa 552"],[16,[[501.6,480.7,540.1,496.2]],"pa3",163,"Pa 553"],[16,[[501.6,519.9,540.1,535.4]],"pa3",164,"Pa 554"],[16,[[501.6,543.0,540.1,558.5]],"pa3",168,"Pa 558"],[16,[[501.6,566.1,540.1,581.6]],"pa3",170,"Pa 560"],[16,[[501.6,589.2,540.1,604.7]],"pa3",173,"Pa 563"],[16,[[501.6,612.3,540.1,627.8]],"pa3",174,"Pa 564"],[16,[[501.6,651.5,540.1,667.0]],"pa3",175,"Pa 565"],[16,[[501.6,690.7,540.1,706.2]],"pa3",177,"Pa 567"],[17,[[501.6,72.6,540.1,88.1]],"pa3",178,"Pa 568"],[17,[[501.6,95.7,540.1,111.2]],"pa3",180,"Pa 570"],[17,[[501.6,134.9,540.1,150.4]],"pa3",188,"Pa 578"],[17,[[501.6,158.0,540.1,173.5]],"pa3",202,"Pa 592"],[17,[[501.6,181.1,540.1,196.6]],"pa3",203,"Pa 593"],[17,[[501.6,220.3,540.1,235.8]],"pa3",208,"Pa 598"],[17,[[501.6,243.4,540.1,258.9]],"pa3",210,"Pa 600"],[17,[[162.3,273.5,202.3,289.0]],"pa4",11,"Pa 601"],[17,[[221.0,273.5,261.0,289.0]],"pa4",210,"Pa 800"],[17,[[501.6,315.7,540.1,331.2]],"pa4",11,"Pa 601"],[17,[[501.6,354.9,540.1,370.4]],"pa4",16,"Pa 606"],[17,[[501.6,394.1,540.1,409.6]],"pa4",18,"Pa 608"],[17,[[501.6,433.3,540.1,448.8]],"pa4",20,"Pa 610"],[17,[[501.6,472.5,540.1,488.0]],"pa4",22,"Pa 612"],[17,[[501.6,511.7,540.1,527.2]],"pa4",24,"Pa 614"],[17,[[501.6,550.9,540.1,566.4]],"pa4",28,"Pa 618"],[17,[[501.6,590.1,540.1,605.6]],"pa4",37,"Pa 627"],[17,[[501.6,629.3,540.1,644.8]],"pa4",39,"Pa 629"],[17,[[501.6,668.5,540.1,684.0]],"pa4",41,"Pa 631"],[18,[[501.6,88.7,540.1,104.2]],"pa4",42,"Pa 632"],[18,[[501.6,127.9,540.1,143.4]],"pa4",43,"Pa 633"],[18,[[501.6,167.1,540.1,182.6]],"pa4",45,"Pa 635"],[18,[[501.6,206.3,540.1,221.8]],"pa4",48,"Pa 638"],[18,[[501.6,245.5,540.1,261.0]],"pa4",51,"Pa 641"],[18,[[501.6,284.7,540.1,300.2]],"pa4",52,"Pa 642"],[18,[[501.6,323.9,540.1,339.4]],"pa4",53,"Pa 643"],[18,[[501.6,363.1,540.1,378.6]],"pa4",60,"Pa 650"],[18,[[501.6,402.3,540.1,417.8]],"pa4",63,"Pa 653"],[18,[[501.6,441.5,540.1,457.0]],"pa4",72,"Pa 662"],[18,[[501.6,480.7,540.1,496.2]],"pa4",81,"Pa 671"],[18,[[501.6,536.0,540.1,551.5]],"pa4",100,"Pa 690"],[18,[[501.6,591.3,540.1,606.8]],"pa4",102,"Pa 692"],[18,[[501.6,630.5,540.1,646.0]],"pa4",171,"Pa 761"],[18,[[501.6,669.7,540.1,685.2]],"pa4",177,"Pa 767"],[19,[[501.6,104.8,540.1,120.3]],"pa4",182,"Pa 772"],[19,[[501.6,144.0,540.1,159.5]],"pa4",185,"Pa 775"],[19,[[501.6,183.2,540.1,198.7]],"pa4",191,"Pa 781"],[19,[[501.6,222.4,540.1,237.9]],"pa4",194,"Pa 784"],[19,[[501.6,245.5,540.1,261.0]],"pa4",195,"Pa 785"],[19,[[501.6,268.6,540.1,284.1]],"pa4",197,"Pa 787"],[19,[[501.6,307.8,540.1,323.3]],"pa4",198,"Pa 788"],[19,[[501.6,347.0,540.1,362.5]],"pa4",201,"Pa 791"],[19,[[501.6,386.2,540.1,401.7]],"pa4",203,"Pa 793"],[19,[[501.6,425.4,540.1,440.9]],"pa4",205,"Pa 795"],[19,[[501.6,448.5,540.1,464.0]],"pa4",210,"Pa 800"],[19,[[156.8,478.6,196.9,494.1]],"pa5",11,"Pa 801"],[19,[[215.5,478.6,262.6,494.1]],"pa5",210,"Pa 1000"],[19,[[501.6,520.8,540.1,536.3]],"pa5",11,"Pa 801"],[19,[[501.6,560.0,540.1,575.5]],"pa5",12,"Pa 802"],[19,[[501.6,599.2,540.1,614.7]],"pa5",13,"Pa 803"],[19,[[501.6,638.4,540.1,653.9]],"pa5",14,"Pa 804"],[19,[[501.6,661.5,540.1,677.0]],"pa5",22,"Pa 812"],[19,[[501.6,684.6,540.1,700.1]],"pa5",24,"Pa 814"],[20,[[501.6,72.6,540.1,88.1]],"pa5",25,"Pa 815"],[20,[[501.6,111.8,540.1,127.3]],"pa5",26,"Pa 816"],[20,[[501.6,134.9,540.1,150.4]],"pa5",27,"Pa 817"],[20,[[501.6,174.1,540.1,189.6]],"pa5",32,"Pa 822"],[20,[[501.6,213.3,540.1,228.8]],"pa5",39,"Pa 829"],[20,[[501.6,252.5,540.1,268.0]],"pa5",40,"Pa 830"],[20,[[501.6,275.6,540.1,291.1]],"pa5",41,"Pa 831"],[20,[[501.6,298.7,540.1,314.2]],"pa5",47,"Pa 837"],[20,[[501.6,321.8,540.1,337.3]],"pa5",50,"Pa 840"],[20,[[501.6,344.9,540.1,360.4]],"pa5",62,"Pa 852"],[20,[[501.6,368.0,540.1,383.5]],"pa5",67,"Pa 857"],[20,[[501.6,391.1,540.1,406.6]],"pa5",68,"Pa 858"],[20,[[501.6,414.2,540.1,429.7]],"pa5",72,"Pa 862"],[20,[[501.6,437.3,540.1,452.8]],"pa5",89,"Pa 879"],[20,[[501.6,460.4,540.1,475.9]],"pa5",115,"Pa 905"],[20,[[501.6,483.5,540.1,499.0]],"pa5",125,"Pa 915"],[20,[[501.6,506.6,540.1,522.1]],"pa5",126,"Pa 916"],[20,[[501.6,529.7,540.1,545.2]],"pa5",129,"Pa 919"],[20,[[501.6,552.8,540.1,568.3]],"pa5",131,"Pa 921"],[20,[[501.6,575.9,540.1,591.4]],"pa5",133,"Pa 923"],[20,[[501.6,599.0,540.1,614.5]],"pa5",135,"Pa 925"],[20,[[501.6,622.1,540.1,637.6]],"pa5",139,"Pa 929"],[20,[[501.6,645.2,540.1,660.7]],"pa5",140,"Pa 930"],[20,[[501.6,668.3,540.1,683.8]],"pa5",157,"Pa 947"],[20,[[501.6,691.4,540.1,706.9]],"pa5",165,"Pa 955"],[21,[[501.6,72.6,540.1,88.1]],"pa5",168,"Pa 958"],[21,[[501.6,95.7,540.1,111.2]],"pa5",169,"Pa 959"],[21,[[501.6,118.8,540.1,134.3]],"pa5",175,"Pa 965"],[21,[[501.6,141.9,540.1,157.4]],"pa5",193,"Pa 983"],[21,[[501.6,181.1,540.1,196.6]],"pa5",198,"Pa 988"],[21,[[162.3,211.2,209.3,226.7]],"pa6",11,"Pa 1001"],[21,[[228.0,211.2,275.0,226.7]],"pa6",210,"Pa 1200"],[21,[[494.6,253.4,540.1,268.9]],"pa6",60,"Pa 1050"],[21,[[494.6,292.6,540.1,308.1]],"pa6",113,"Pa 1103"],[21,[[494.6,331.8,540.1,347.3]],"pa6",124,"Pa 1114"],[21,[[494.6,371.0,540.1,386.5]],"pa6",149,"Pa 1139"],[21,[[494.6,410.2,540.1,425.7]],"pa6",150,"Pa 1140"],[21,[[494.6,449.4,540.1,464.9]],"pa6",153,"Pa 1143"],[21,[[494.6,488.6,540.1,504.1]],"pa6",154,"Pa 1144"],[21,[[494.6,527.8,540.1,543.3]],"pa6",156,"Pa 1146"],[21,[[494.6,583.1,540.1,598.6]],"pa6",161,"Pa 1151"],[21,[[494.6,622.3,540.1,637.8]],"pa6",163,"Pa 1153"],[21,[[494.6,661.5,540.1,677.0]],"pa6",164,"Pa 1154"],[22,[[494.6,104.8,540.1,120.3]],"pa6",168,"Pa 1158"],[22,[[494.6,160.1,540.1,175.6]],"pa6",171,"Pa 1161"],[22,[[494.6,199.3,540.1,214.8]],"pa6",173,"Pa 1163"],[22,[[494.6,238.5,540.1,254.0]],"pa6",175,"Pa 1165"],[22,[[494.6,277.7,540.1,293.2]],"pa6",178,"Pa 1168"],[22,[[494.6,316.9,540.1,332.4]],"pa6",183,"Pa 1173"],[22,[[494.6,356.1,540.1,371.6]],"pa6",186,"Pa 1176"],[22,[[494.6,379.2,540.1,394.7]],"pa6",188,"Pa 1178"],[22,[[494.6,418.4,540.1,433.9]],"pa6",190,"Pa 1180"],[22,[[494.6,457.6,540.1,473.1]],"pa6",195,"Pa 1185"],[22,[[494.6,496.8,540.1,512.3]],"pa6",198,"Pa 1188"],[22,[[494.6,536.0,540.1,551.5]],"pa6",202,"Pa 1192"],[22,[[494.6,575.2,540.1,590.7]],"pa6",208,"Pa 1198"],[22,[[167.7,605.3,214.7,620.8]],"pa7",11,"Pa 1201"],[22,[[233.4,605.3,280.4,620.8]],"pa7",79,"Pa 1269"],[22,[[494.6,647.5,540.1,663.0]],"pa7",11,"Pa 1201"],[22,[[494.6,686.7,540.1,702.2]],"pa7",14,"Pa 1204"],[23,[[494.6,72.6,540.1,88.1]],"pa7",20,"Pa 1210"],[23,[[494.6,111.8,540.1,127.3]],"pa7",22,"Pa 1212"],[23,[[494.6,134.9,540.1,150.4]],"pa7",43,"Pa 1233"],[23,[[494.6,158.0,540.1,173.5]],"pa7",44,"Pa 1234"],[23,[[494.6,197.2,540.1,212.7]],"pa7",56,"Pa 1246"],[25,[[235.8,249.7,298.0,265.2]],"pa3",73,"Pa463-465"],[25,[[76.8,314.1,140.9,329.6]],"t4",23,"4T 23:8-13"],[25,[[125.4,346.3,196.5,361.8]],"t6",118,"6T 118:2-12"],[26,[[359.0,72.6,435.2,88.1]],"pa6",171,"Pa1161-1162"],[26,[[273.1,104.8,316.7,120.3]],"pa6",183,"Pa1173"],[26,[[241.2,459.0,277.8,474.5]],"pa2",83,"Pa273"],[27,[[369.9,137.0,432.1,152.5]],"pa3",64,"Pa454-457"],[29,[[403.7,104.8,447.2,120.3]],"pa6",146,"Pa1136"],[30,[[380.8,134.9,457.0,150.4]],"pa6",11,"Pa1001-1005"],[30,[[133.1,448.6,149.4,464.1]],"t1",1,"1T"],[30,[[133.1,465.9,149.4,481.4]],"t2",1,"2T"],[30,[[133.1,483.2,149.4,498.7]],"t3",1,"3T"],[30,[[133.1,500.5,149.4,516.0]],"t4",1,"4T"],[30,[[133.1,517.8,149.4,533.3]],"t5",1,"5T"],[30,[[133.1,535.1,149.4,550.6]],"t6",1,"6T"],[30,[[133.1,552.4,149.4,567.9]],"t7",1,"7T"],[30,[[133.1,569.7,149.4,585.2]],"t8",1,"8T"],[30,[[133.1,587.0,149.4,602.5]],"t9",1,"9T"],[30,[[133.1,604.3,156.4,619.8]],"t10",1,"10T"],[30,[[133.1,621.6,156.4,637.1]],"t11",1,"11T"],[30,[[133.1,638.9,156.4,654.4]],"t12",1,"12T"],[36,[[331.5,252.5,393.7,268.0]],"pa2",56,"Pa246-275"],[36,[[188.8,381.3,251.0,396.8]],"pa3",68,"Pa458-462"],[36,[[474.1,413.5,538.3,429.0],[72.1,445.7,86.1,461.2]],"t10",37,"10T 37:13- 25"],[37,[[280.1,230.5,328.3,246.0]],"pa1",73,"Pa63-70"],[37,[[335.3,230.5,397.5,246.0]],"pa1",145,"Pa135-138"],[37,[[404.5,230.5,466.7,246.0]],"pa1",157,"Pa147-148"],[37,[[473.7,230.5,514.9,246.0],[72.1,262.7,108.6,278.2]],"pa1",182,"Pa172- Pa179"],[37,[[115.6,262.7,152.2,278.2]],"pa2",24,"Pa214"],[37,[[159.2,262.7,195.7,278.2]],"pa4",198,"Pa788"],[37,[[338.4,359.3,400.6,374.8]],"pa4",42,"Pa632-830"],[37,[[124.6,391.5,172.8,407.0]],"pa1",73,"Pa63-70"],[37,[[179.8,391.5,242.0,407.0]],"pa1",145,"Pa135-138"],[37,[[249.0,391.5,311.2,407.0]],"pa1",157,"Pa147-148"],[37,[[318.2,391.5,396.0,407.0]],"pa1",182,"Pa172-Pa179"],[37,[[403.0,391.5,439.5,407.0]],"pa2",24,"Pa214"],[37,[[107.5,520.3,144.0,535.8]],"pa4",198,"Pa788"],[37,[[370.7,552.5,432.9,568.0]],"pa4",177,"Pa767-770"],[37,[[294.5,649.1,342.7,664.6]],"pa1",74,"Pa64-65"],[37,[[497.0,681.3,526.6,696.8]],"pa1",42,"Pa32"],[38,[[412.5,137.0,449.0,152.5]],"pa5",16,"Pa806"],[38,[[157.0,265.8,219.2,281.3]],"pa1",145,"Pa135-136"],[38,[[227.3,265.8,289.5,281.3]],"pa1",185,"Pa175-179"],[38,[[297.7,265.8,359.9,281.3]],"pa2",12,"Pa202-203"],[38,[[366.9,265.8,429.1,281.3]],"pa4",149,"Pa739-747"],[38,[[401.5,362.4,449.7,377.9]],"pa1",75,"Pa65-66"],[38,[[456.7,362.4,493.2,377.9]],"pa4",52,"Pa642"],[38,[[285.9,587.8,334.1,603.3]],"pa1",78,"Pa68-70"],[38,[[294.1,684.4,356.3,699.9]],"pa1",145,"Pa135-136"],[38,[[363.3,684.4,425.5,699.9]],"pa4",104,"Pa694-695"],[38,[[432.5,684.4,469.0,699.9]],"pa4",149,"Pa739"],[38,[[326.7,104.8,397.9,120.3]],"t1",49,"1T 49:20-22"],[38,[[139.0,587.8,228.8,603.3]],"t1",10,"1T 10:22-11:18"],[38,[[235.8,587.8,268.4,603.3]],"t1",49,"49:19"],[39,[[307.3,72.6,336.9,88.1]],"pa1",76,"Pa66"],[39,[[294.5,169.2,324.0,184.7]],"pa1",80,"Pa70"],[39,[[328.3,233.6,357.9,249.1]],"pa1",43,"Pa33"],[39,[[299.1,298.0,347.3,313.5]],"pa1",75,"Pa65-70"],[39,[[354.3,298.0,416.5,313.5]],"pa1",187,"Pa177-179"],[39,[[271.9,362.4,308.5,377.9]],"pa4",63,"Pa653"],[39,[[477.6,426.8,518.8,442.3],[72.1,459.0,93.1,474.5]],"pa4",177,"Pa767- 770"],[39,[[443.4,459.0,472.9,474.5]],"pa1",76,"Pa66"],[39,[[466.3,523.4,514.5,538.9]],"pa1",77,"Pa67-68"],[39,[[176.7,620.0,213.3,635.5]],"pa5",11,"Pa801"],[39,[[238.9,652.2,268.5,667.7]],"pa1",80,"Pa70"],[39,[[434.0,298.0,523.8,313.5]],"t1",10,"1T 10:22-11:18"],[39,[[313.1,684.4,402.9,699.9]],"t1",10,"1T 10:22-11:18"],[39,[[409.9,684.4,442.6,699.9]],"t1",49,"49:19"],[40,[[181.4,637.9,243.6,653.4]],"pa2",56,"Pa246-275"],[40,[[305.0,251.5,364.4,267.0]],"t5",126,"5T 126:10"],[40,[[499.4,251.5,519.2,267.0],[72.1,283.7,104.8,299.2]],"t5",138,"5T 138:8"],[40,[[387.7,283.7,451.9,299.2]],"t5",160,"5T 160:4-6"],[40,[[218.3,315.9,296.4,331.4]],"t5",116,"5T 116:13-20"],[40,[[287.1,348.1,383.9,363.6]],"t5",119,"5T 119:9-120:15"],[40,[[390.9,348.1,430.6,363.6]],"t5",121,"121:17"],[40,[[437.6,348.1,477.2,363.6]],"t5",123,"123:11"],[40,[[484.2,348.1,516.9,363.6]],"t5",125,"125:2"],[40,[[72.1,380.3,111.8,395.8]],"t5",127,"127:23"],[40,[[118.8,380.3,158.4,395.8]],"t5",131,"131:14"],[40,[[328.3,412.5,399.5,428.0]],"t5",141,"5T 141:4-16"],[40,[[406.5,412.5,450.8,428.0]],"t5",145,"145:3-6"],[40,[[76.8,476.9,145.6,492.4]],"t6",7,"6T 7:18-8:8"],[40,[[521.9,476.9,538.2,492.4],[72.1,509.1,111.8,524.6]],"t6",122,"6T 122:24"],[40,[[233.1,541.3,304.2,556.8]],"t1",41,"1T 41:10-15"],[41,[[219.4,166.1,256.0,181.6]],"pa2",59,"Pa249"],[41,[[338.4,514.1,374.9,529.6]],"pa2",60,"Pa250"],[41,[[352.4,642.9,416.9,658.4]],"pa2",59,"Pa249–250"],[41,[[76.8,262.7,173.6,278.2]],"t5",134,"5T 134:25-135:5"],[41,[[489.6,294.9,509.4,310.4],[72.1,327.1,97.8,342.6]],"t5",51,"5T 51:6"],[41,[[221.0,391.5,299.1,407.0]],"t6",119,"6T 119:20-22"],[41,[[315.4,391.5,360.9,407.0]],"t7",6,"7T 6:16"],[41,[[395.6,578.5,473.7,594.0]],"t4",130,"4T 130:14-22"],[42,[[338.4,404.5,374.9,420.0]],"pa2",60,"Pa250"],[42,[[366.4,565.5,403.0,581.0]],"pa3",210,"Pa600"],[42,[[421.6,565.5,458.2,581.0]],"pa4",21,"Pa611"],[42,[[217.1,169.2,316.3,184.7]],"t5",160,"5T 160:16–161:7"],[42,[[332.6,169.2,399.1,184.7]],"t6",117,"6T 117:3–7"],[42,[[415.4,169.2,481.9,184.7]],"t7",62,"7T 62:7–10"],[42,[[145.2,307.9,214.0,323.4]],"t6",6,"6T 6:8-7:18"],[42,[[230.3,307.9,320.1,323.4]],"t5",62,"5T 62:24-63:14"],[42,[[519.2,436.7,539.0,452.2],[72.1,468.9,142.1,484.4]],"t5",54,"5T 54:22-59:19"],[42,[[401.4,468.9,472.5,484.4]],"t5",67,"5T 67:10-22"],[42,[[196.2,565.5,279.0,581.0]],"t7",28,"7T 28:22-29:2"],[42,[[286.0,565.5,349.0,581.0]],"t7",35,"35:8-79:13"],[43,[[219.4,72.6,256.0,88.1]],"pa2",60,"Pa250"],[43,[[457.4,394.6,493.9,410.1]],"pa3",100,"Pa490"],[43,[[72.1,426.8,108.6,442.3]],"pa5",127,"Pa917"],[43,[[326.8,491.2,363.3,506.7]],"pa3",100,"Pa490"],[43,[[370.3,491.2,406.8,506.7]],"pa5",127,"Pa917"],[43,[[228.8,137.0,286.0,152.5]],"t4",17,"4T 17:1-6"],[43,[[293.0,137.0,344.3,152.5]],"t4",36,"36:14-25"],[43,[[230.7,169.2,294.9,184.7]],"t4",17,"4T 17:1-10"],[43,[[301.9,169.2,364.8,184.7]],"t4",25,"25:23-26:3"],[43,[[303.8,201.4,375.0,216.9]],"t4",89,"4T 89:11-24"],[43,[[382.0,201.4,419.3,216.9]],"t4",92,"92:6-7"],[43,[[426.3,201.4,463.6,216.9]],"t4",93,"93:6-7"],[43,[[470.6,201.4,528.9,216.9]],"t4",108,"108:17-20"],[43,[[446.1,265.8,535.9,281.3]],"t4",71,"4T 71:18-72:12"],[43,[[72.1,298.0,135.1,313.5]],"t4",73,"73:17-74:3"],[43,[[336.5,362.4,407.6,377.9]],"t7",50,"7T 50:13-15"],[43,[[331.0,394.6,388.2,410.1]],"t4",70,"4T 70:5-7"],[43,[[396.3,394.6,440.6,410.1]],"t4",73,"73:3-24"],[43,[[76.8,459.0,154.9,474.5]],"t4",101,"4T 101:12-19"],[43,[[141.3,491.2,224.1,506.7]],"t4",71,"4T 71:25-72:3"],[43,[[232.3,491.2,309.3,506.7]],"t4",107,"107:14-108:8"],[43,[[146.8,555.6,243.6,571.1]],"t4",129,"4T 129:14-130:3"],[43,[[328.0,587.8,399.1,603.3]],"t4",125,"4T 125:2-12"],[43,[[437.9,652.2,502.1,667.7],[72.1,684.4,104.8,699.9]],"t6",117,"6T 117:15- 118:1"],[43,[[121.1,684.4,178.2,699.9]],"t7",6,"7T 6:1-11"],[44,[[161.9,436.7,224.1,452.2]],"pa2",60,"Pa250-251"],[44,[[239.3,72.6,329.1,88.1]],"t7",11,"7T 11:11-13:25"],[44,[[522.8,72.6,539.1,88.1],[72.1,104.8,121.1,120.3]],"t7",6,"7T 6:16-7:1"],[44,[[155.7,137.0,233.9,152.5]],"t5",180,"5T 180:13-24"],[44,[[499.4,137.0,519.2,152.5],[72.1,169.2,135.1,184.7]],"t7",28,"7T 28:22-29:2"],[44,[[362.1,201.4,451.9,216.9]],"t6",31,"6T 31:16-32:21"],[44,[[468.2,201.4,518.4,216.9],[72.1,233.6,90.8,249.1]],"t7",4,"7T 4:21- 5:6"],[44,[[192.3,501.1,249.4,516.6]],"t6",81,"6T 81:3-8"],[44,[[292.2,533.3,382.0,548.8]],"t5",27,"5T 27:22-28:12"],[44,[[389.0,533.3,440.3,548.8]],"t5",29,"29:14-19"],[44,[[456.6,533.3,513.8,548.8],[72.1,565.5,104.8,581.0]],"t6",66,"6T 66:18- 68:12"],[44,[[111.8,565.5,163.1,581.0]],"t6",100,"100:4-14"],[44,[[423.2,597.7,494.3,613.2]],"t5",22,"5T 22:13-14"],[44,[[501.3,597.7,538.6,613.2],[72.1,629.9,104.8,645.4]],"t5",96,"96:15- 97:12"],[44,[[121.1,629.9,210.9,645.4]],"t6",95,"6T 95:24-96:23"],[45,[[224.1,375.4,267.7,390.9]],"pa6",153,"Pa1143"],[45,[[115.3,407.6,151.8,423.1]],"pa1",186,"Pa176"],[45,[[158.8,407.6,202.3,423.1]],"pa6",163,"Pa1153"],[45,[[187.2,439.8,223.7,455.3]],"pa3",125,"Pa515"],[45,[[370.6,536.4,407.2,551.9]],"pa1",209,"Pa199"],[45,[[414.2,536.4,490.4,551.9]],"pa6",161,"Pa1151-1153"],[45,[[497.4,536.4,538.6,551.9],[72.1,568.6,93.1,584.1]],"pa4",81,"Pa671- 678"],[45,[[215.9,568.6,252.5,584.1]],"pa1",186,"Pa176"],[45,[[259.5,568.6,303.0,584.1]],"pa6",163,"Pa1153"],[45,[[103.6,633.0,140.1,648.5]],"pa1",190,"Pa180"],[45,[[227.6,665.2,271.1,680.7]],"pa6",151,"Pa1141"],[45,[[191.9,697.4,268.1,712.9]],"pa6",150,"Pa1140-1143"],[45,[[398.7,697.4,442.3,712.9]],"pa6",153,"Pa1143"],[45,[[414.6,504.2,467.1,519.7]],"t6",68,"6T 68:25"],[45,[[300.3,600.8,371.5,616.3]],"t1",11,"1T 11:17-18"],[45,[[378.5,600.8,415.8,616.3]],"t1",12,"12:1-2"],[45,[[422.8,600.8,474.1,616.3]],"t1",38,"38:20-21"],[45,[[481.1,600.8,518.4,616.3],[72.1,633.0,86.1,648.5]],"t1",28,"28:17- 20"],[45,[[266.1,633.0,344.3,648.5]],"t10",52,"10T 52:19-21"],[46,[[268.1,72.6,304.6,88.1]],"pa4",190,"Pa780"],[46,[[374.5,104.8,411.1,120.3]],"pa4",105,"Pa695"],[46,[[267.3,137.0,310.8,152.5]],"pa6",154,"Pa1144"],[46,[[205.9,169.2,235.4,184.7]],"pa1",76,"Pa66"],[46,[[242.4,169.2,271.9,184.7]],"pa1",80,"Pa70"],[46,[[278.9,169.2,322.5,184.7]],"pa6",173,"Pa1163"],[46,[[301.9,201.4,393.6,216.9]],"pa6",171,"Pa1161-Pa1163"],[46,[[400.6,201.4,444.1,216.9]],"pa6",177,"Pa1167"],[46,[[179.0,233.6,222.6,249.1]],"pa6",183,"Pa1173"],[46,[[229.6,233.6,273.1,249.1]],"pa6",195,"Pa1185"],[46,[[280.1,233.6,323.6,249.1]],"pa6",198,"Pa1188"],[46,[[134.3,265.8,177.8,281.3]],"pa6",172,"Pa1162"],[46,[[452.0,298.0,509.1,313.5]],"t5",28,"5T 28:3-5"],[46,[[239.6,330.2,303.8,345.7]],"t1",51,"1T 51:7-14"],[46,[[513.0,330.2,532.8,345.7],[72.1,362.4,123.4,377.9]],"t6",67,"6T 67:17-20"],[49,[[413.9,684.4,450.4,699.9]],"pa2",67,"Pa257"],[50,[[160.8,362.4,209.0,377.9]],"pa1",42,"Pa32-33"],[50,[[168.9,523.4,217.1,538.9]],"pa1",74,"Pa64-65"],[50,[[344.6,652.2,406.8,667.7]],"pa2",47,"Pa237-238"],[51,[[471.8,137.0,520.0,152.5]],"pa1",73,"Pa63-70"],[51,[[387.8,169.2,450.0,184.7]],"pa1",145,"Pa135-137"],[51,[[457.0,169.2,493.5,184.7]],"pa2",13,"Pa203"],[51,[[72.1,201.4,108.6,216.9]],"pa4",63,"Pa653"],[51,[[115.6,201.4,177.8,216.9]],"pa4",104,"Pa694-695"],[51,[[184.8,201.4,221.4,216.9]],"pa4",152,"Pa742"],[51,[[234.2,233.6,263.8,249.1]],"pa1",80,"Pa70"],[51,[[270.8,233.6,307.3,249.1]],"pa1",158,"Pa148"],[51,[[76.8,298.0,139.0,313.5]],"pa4",177,"Pa767-770"],[51,[[415.4,362.4,452.0,377.9]],"pa4",198,"Pa788"],[51,[[158.9,672.3,219.6,687.8]],"pa4",42,"Pa632-830"],[51,[[72.1,704.5,132.7,720.0]],"pa2",118,"Pa308-310"],[51,[[139.7,704.5,174.7,720.0]],"pa2",133,"Pa323"],[51,[[181.7,704.5,216.7,720.0]],"pa2",144,"Pa334"],[52,[[218.3,620.0,254.8,635.5]],"pa2",67,"Pa257"],[52,[[76.8,104.8,147.9,120.3]],"t1",49,"1T 49:20-22"],[52,[[332.2,362.4,410.3,377.9]],"t10",14,"10T 14:12-21"],[53,[[440.3,491.2,502.5,506.7]],"pa4",177,"Pa767-770"],[53,[[238.5,587.8,275.1,603.3]],"pa4",198,"Pa788"],[53,[[275.8,652.2,324.0,667.7]],"pa1",74,"Pa64-65"],[55,[[265.8,426.8,302.3,442.3]],"pa2",67,"Pa257"],[56,[[231.5,201.4,268.1,216.9]],"pa2",95,"Pa285"],[56,[[492.8,137.0,523.9,152.5]],"ra1",15,"Ra15"],[56,[[72.1,169.2,110.2,184.7]],"ra201",115,"Ra315"],[56,[[285.5,201.4,323.6,216.9]],"ra201",157,"Ra357"],[56,[[469.8,104.8,527.0,120.3],[72.1,137.0,86.1,152.5]],"t10",23,"10T 23:7- 12"],[57,[[177.1,587.8,255.2,603.3]],"t12",37,"12T 37:22-24"],[58,[[464.9,426.8,501.4,442.3]],"pa4",190,"Pa780"],[58,[[292.7,394.6,370.8,410.1]],"t10",52,"10T 52:19-21"],[58,[[387.1,394.6,465.3,410.1]],"t11",33,"11T 33:16-17"],[58,[[144.9,555.6,216.1,571.1]],"t1",11,"1T 11:17-18"],[58,[[425.6,587.8,482.7,603.3]],"t1",12,"1T 12:1-2"],[58,[[350.6,684.4,421.7,699.9]],"t1",38,"1T 38:20-21"],[59,[[317.9,137.0,361.5,152.5]],"pa6",153,"Pa1143"],[59,[[322.2,201.4,398.4,216.9]],"pa6",151,"Pa1141-1143"],[59,[[464.1,233.6,507.7,249.1]],"pa6",153,"Pa1143"],[59,[[389.8,265.8,466.0,281.3]],"pa6",150,"Pa1140-1143"],[59,[[458.6,330.2,495.2,345.7]],"pa1",190,"Pa180"],[59,[[289.5,394.6,326.1,410.1]],"pa4",105,"Pa695"],[59,[[132.5,523.4,162.0,538.9]],"pa1",76,"Pa66"],[59,[[169.0,523.4,198.5,538.9]],"pa1",80,"Pa70"],[59,[[469.5,620.0,513.1,635.5]],"pa6",173,"Pa1163"],[59,[[481.6,684.4,511.2,699.9]],"pa1",76,"Pa66"],[59,[[500.6,72.6,520.4,88.1],[90.1,104.8,141.4,120.3]],"t1",28,"1T 28:17-20"],[59,[[225.4,652.2,296.5,667.7]],"t1",39,"1T 39:14-16"],[60,[[90.1,72.6,119.6,88.1]],"pa1",80,"Pa70"],[60,[[453.2,72.6,503.8,88.1],[90.1,104.8,133.6,120.3]],"pa6",154,"Pa1144– Pa1145"],[60,[[455.6,104.8,492.1,120.3]],"pa3",101,"Pa491"],[60,[[499.1,104.8,535.6,120.3]],"pa3",125,"Pa515"],[60,[[90.1,137.0,126.6,152.5]],"pa5",127,"Pa917"],[60,[[321.0,169.2,364.6,184.7]],"pa6",154,"Pa1144"],[60,[[161.6,394.6,191.2,410.1]],"pa1",76,"Pa66"],[60,[[198.2,394.6,227.7,410.1]],"pa1",80,"Pa70"],[60,[[208.3,587.8,244.8,603.3]],"pa1",186,"Pa176"],[60,[[238.6,652.2,302.3,667.7]],"pa1",74,"Pa64-Pa66"],[60,[[309.3,652.2,387.1,667.7]],"pa1",183,"Pa173-Pa174"],[60,[[204.4,362.4,282.6,377.9]],"t10",42,"10T 42:15-20"],[61,[[197.7,72.6,241.3,88.1]],"pa6",153,"Pa1143"],[61,[[269.3,330.2,347.1,345.7]],"pa1",209,"Pa199-Pa200"],[61,[[354.1,330.2,445.8,345.7]],"pa6",161,"Pa1151-Pa1153"],[61,[[226.5,394.6,270.1,410.1]],"pa6",153,"Pa1143"],[61,[[277.1,394.6,325.3,410.1]],"pa1",75,"Pa65-66"],[61,[[332.3,394.6,361.8,410.1]],"pa1",80,"Pa70"],[61,[[333.9,459.0,425.6,474.5]],"pa6",171,"Pa1161-Pa1163"],[61,[[432.6,459.0,476.1,474.5]],"pa6",177,"Pa1167"],[61,[[174.1,523.4,217.6,538.9]],"pa6",183,"Pa1173"],[61,[[490.9,298.0,510.7,313.5],[90.1,330.2,122.8,345.7]],"t6",68,"6T 68:25"],[62,[[241.2,459.0,298.4,474.5]],"t5",28,"5T 28:3-5"],[62,[[217.1,523.4,288.3,538.9]],"t1",51,"1T 51:12-14"],[62,[[296.0,620.0,367.2,635.5]],"t6",67,"6T 67:17-20"],[64,[[265.8,278.8,302.3,294.3]],"pa2",67,"Pa257"],[64,[[288.7,536.4,318.2,551.9]],"pa1",80,"Pa70"],[64,[[325.2,536.4,361.7,551.9]],"pa2",24,"Pa214"],[64,[[368.7,536.4,405.3,551.9]],"pa3",102,"Pa492"],[64,[[412.3,536.4,448.8,551.9]],"pa3",125,"Pa515"],[64,[[455.8,536.4,492.4,551.9]],"pa5",127,"Pa917"],[64,[[402.2,568.6,464.4,584.1]],"pa1",145,"Pa135-137"],[64,[[471.4,568.6,508.0,584.1]],"pa2",13,"Pa203"],[64,[[72.1,600.8,108.6,616.3]],"pa4",63,"Pa653"],[64,[[115.6,600.8,177.8,616.3]],"pa4",104,"Pa694-695"],[64,[[184.8,600.8,221.4,616.3]],"pa4",152,"Pa742"],[64,[[483.8,633.0,513.4,648.5]],"pa1",43,"Pa33"],[64,[[72.1,665.2,108.6,680.7]],"pa5",16,"Pa806"],[65,[[128.5,298.0,192.6,313.5]],"t10",6,"10T 6:5-10"],[65,[[208.9,298.0,287.1,313.5]],"t12",22,"12T 22:24-25"],[65,[[486.9,362.4,537.0,377.9],[72.1,394.6,86.1,410.1]],"t1",7,"1T 7:22- 24"],[66,[[112.5,359.3,149.0,374.8]],"pa2",83,"Pa273"],[66,[[133.9,681.3,170.5,696.8]],"pa3",100,"Pa490"],[66,[[177.5,681.3,214.0,696.8]],"pa5",127,"Pa917"],[66,[[105.9,198.3,170.1,213.8]],"t4",17,"4T 17:1-10"],[66,[[177.1,198.3,240.0,213.8]],"t4",25,"25:23-26:3"],[66,[[208.2,230.5,279.4,246.0]],"t4",89,"4T 89:11-24"],[66,[[286.4,230.5,323.7,246.0]],"t4",92,"92:6-7"],[66,[[330.7,230.5,368.0,246.0]],"t4",93,"93:6-7"],[66,[[375.0,230.5,433.3,246.0]],"t4",108,"108:17-20"],[66,[[127.7,616.9,224.5,632.4]],"t4",124,"4T 124:8-125:12"],[66,[[76.8,649.1,173.6,664.6]],"t4",129,"4T 129:14-130:3"],[66,[[469.1,649.1,526.2,664.6]],"t4",70,"4T 70:5-7"],[66,[[72.1,681.3,116.4,696.8]],"t4",73,"73:3-24"],[67,[[237.0,72.6,315.1,88.1]],"t4",101,"4T 101:12-19"],[67,[[169.3,104.8,240.5,120.3]],"t4",89,"4T 89:11-24"],[67,[[247.5,104.8,284.8,120.3]],"t4",92,"92:6-7"],[67,[[291.8,104.8,329.1,120.3]],"t4",93,"93:6-7"],[67,[[336.1,104.8,394.4,120.3]],"t4",108,"108:17-20"],[67,[[391.7,137.0,481.5,152.5]],"t7",11,"7T 11:11-13:25"],[67,[[306.2,169.2,396.0,184.7]],"t6",31,"6T 31:16-32:21"],[69,[[112.5,104.8,149.0,120.3]],"pa2",83,"Pa273"],[69,[[463.2,362.4,499.7,377.9]],"pa2",60,"Pa250"],[69,[[91.9,426.8,128.4,442.3]],"pa2",59,"Pa249"],[69,[[368.7,523.4,446.4,538.9]],"pa2",59,"Pa249-Pa250"],[69,[[181.4,587.8,218.0,603.3]],"pa2",60,"Pa250"],[69,[[498.1,426.8,517.9,442.3],[72.1,459.0,149.1,474.5]],"t5",134,"5T 134:25-135:5"],[69,[[317.4,491.2,395.6,506.7]],"t6",119,"6T 119:20-22"],[69,[[411.9,491.2,457.4,506.7]],"t7",6,"7T 6:16"],[69,[[462.8,523.4,526.9,538.9],[72.1,555.6,86.1,571.1]],"t4",130,"4T 130:14- 22"],[69,[[250.5,620.0,340.3,635.5]],"t5",54,"5T 54:22-59:23"],[69,[[347.3,620.0,398.6,635.5]],"t5",67,"67:10-22"],[69,[[415.0,620.0,497.8,635.5]],"t7",28,"7T 28:22-29:2"],[70,[[234.6,104.8,271.1,120.3]],"pa2",60,"Pa250"],[70,[[352.4,137.0,414.6,152.5]],"pa2",60,"Pa250-251"],[70,[[244.3,589.6,273.9,605.1]],"pa1",43,"Pa33"],[70,[[280.9,589.6,317.4,605.1]],"pa5",16,"Pa806"],[70,[[287.4,104.8,351.6,120.3]],"t7",62,"7T 62:7-10"],[70,[[220.2,169.2,277.4,184.7]],"t6",81,"6T 81:3-8"],[70,[[254.4,201.4,344.2,216.9]],"t5",27,"5T 27:22-28:12"],[71,[[152.2,404.5,228.4,420.0]],"pa6",164,"Pa1154-1160"],[71,[[392.8,607.6,469.0,623.1]],"pa6",171,"Pa1161-1162"],[71,[[467.5,704.2,511.0,719.7]],"pa6",173,"Pa1163"],[72,[[471.8,468.9,515.3,484.4]],"pa6",195,"Pa1185"],[72,[[444.6,597.7,520.8,613.2]],"pa6",202,"Pa1192-1197"],[72,[[376.1,662.1,452.3,677.6]],"pa6",202,"Pa1192-1197"],[72,[[358.6,694.3,436.8,709.8]],"t10",41,"10T 41:17-19"],[73,[[195.8,298.0,232.3,313.5]],"pa2",62,"Pa252"],[73,[[183.7,426.8,227.2,442.3]],"pa6",195,"Pa1185"],[73,[[133.9,491.2,177.5,506.7]],"pa6",198,"Pa1188"],[73,[[341.9,652.2,418.1,667.7]],"pa6",171,"Pa1161-1164"],[74,[[112.2,327.1,148.7,342.6]],"pa5",32,"Pa822"],[74,[[421.7,327.1,483.9,342.6]],"pa5",33,"Pa823-825"],[74,[[246.6,391.5,308.8,407.0]],"pa5",36,"Pa826-828"],[74,[[373.1,423.7,449.3,439.2]],"pa6",202,"Pa1192-1198"],[74,[[388.2,455.9,464.4,471.4]],"pa6",209,"Pa1199-1203"],[74,[[488.1,488.1,531.7,503.6]],"pa6",207,"Pa1197"],[74,[[236.9,552.5,273.4,568.0]],"pa5",36,"Pa826"],[74,[[396.3,552.5,439.8,568.0]],"pa6",208,"Pa1198"],[74,[[472.9,552.5,516.4,568.0]],"pa7",13,"Pa1203"],[74,[[330.3,616.9,392.5,632.4]],"pa5",32,"Pa822-825"],[74,[[106.7,688.4,167.3,703.9]],"pa4",104,"Pa694-696"],[74,[[174.3,688.4,216.3,703.9]],"pa6",164,"Pa1154"],[74,[[223.3,688.4,265.3,703.9]],"pa6",170,"Pa1160"],[75,[[463.3,72.6,506.8,88.1]],"pa6",170,"Pa1160"],[75,[[76.8,233.6,113.3,249.1]],"pa2",62,"Pa252"],[75,[[342.7,265.8,380.8,281.3]],"ra801",75,"Ra875"],[75,[[387.8,265.8,451.6,281.3]],"ra801",81,"Ra881-882"],[77,[[418.9,137.0,455.4,152.5]],"pa2",67,"Pa257"],[77,[[218.3,233.6,254.8,249.1]],"pa2",67,"Pa257"],[79,[[181.8,412.5,218.3,428.0]],"pa2",67,"Pa257"],[79,[[497.4,605.7,531.6,621.2],[72.1,637.9,86.1,653.4]],"pa1",42,"Pa32- 39"],[79,[[372.2,637.9,420.4,653.4]],"pa1",74,"Pa64-65"],[79,[[122.2,702.3,184.5,717.8]],"pa2",45,"Pa235-245"],[80,[[425.5,72.6,487.7,88.1]],"pa4",42,"Pa632-830"],[80,[[490.0,104.8,526.6,120.3]],"pa4",198,"Pa788"],[80,[[76.8,426.8,154.9,442.3]],"t10",14,"10T 14:12-21"],[81,[[483.4,605.7,519.9,621.2]],"pa2",78,"Pa268"],[81,[[201.6,394.6,265.7,410.1]],"t1",43,"1T 43:3-14"],[81,[[272.7,394.6,317.0,410.1]],"t1",51,"51:7-14"],[81,[[333.4,394.6,416.2,410.1]],"t5",27,"5T 27:22-28:5"],[81,[[432.5,394.6,503.6,410.1]],"t6",67,"6T 67:17-20"],[82,[[191.8,104.8,228.3,120.3]],"pa2",83,"Pa273"],[83,[[241.2,509.1,277.8,524.6]],"pa2",83,"Pa273"],[85,[[430.5,137.0,467.1,152.5]],"pa2",83,"Pa273"],[86,[[486.5,230.5,536.7,246.0],[72.1,262.7,86.1,278.2]],"t1",43,"1T 43:3- 14"],[86,[[93.1,262.7,163.1,278.2]],"t1",50,"50:21-51:15"],[87,[[76.8,291.8,166.6,307.3]],"t10",61,"10T 61:17-62:4"],[87,[[76.8,517.2,133.9,532.7]],"t1",3,"1T 3:7-14"],[87,[[160.9,613.8,218.0,629.3]],"t1",4,"1T 4:3-16"],[88,[[130.2,137.0,194.3,152.5]],"t1",7,"1T 7:22-24"],[88,[[255.3,555.6,326.4,571.1]],"t1",25,"1T 25:21-23"],[89,[[250.5,672.3,287.0,687.8]],"ra1",197,"Ra197"],[89,[[369.3,169.2,440.4,184.7]],"t1",50,"1T 50:21-25"],[90,[[387.8,104.8,472.9,120.3]],"t10",6,"10T 6:20–7:14"],[91,[[509.9,137.0,529.7,152.5],[72.1,169.2,116.4,184.7]],"t1",51,"1T 51:7-14"],[91,[[307.7,549.4,371.8,564.9]],"t10",6,"10T 6:5-10"],[91,[[388.1,549.4,484.9,564.9]],"t12",22,"12T 22:24-23:16"],[93,[[437.2,452.8,508.3,468.3]],"t12",7,"12T 7:18-25"],[93,[[72.1,485.0,135.1,500.5]],"t12",13,"13:12-14:6"],[94,[[76.8,436.7,107.9,452.2]],"ra1",25,"Ra25"],[94,[[114.9,436.7,153.0,452.2]],"ra1",123,"Ra123"],[94,[[161.1,436.7,199.2,452.2]],"ra201",150,"Ra350"],[94,[[206.2,436.7,244.4,452.2]],"ra201",159,"Ra359"],[94,[[251.4,436.7,289.5,452.2]],"ra801",62,"Ra862"],[94,[[158.8,233.6,229.9,249.1]],"t1",49,"1T 49:20-22"],[94,[[435.6,404.5,513.8,420.0]],"t12",33,"12T 33:12-16"],[96,[[444.9,362.4,488.4,377.9]],"pa6",153,"Pa1143"],[96,[[72.1,394.6,108.6,410.1]],"pa4",190,"Pa780"],[96,[[430.2,426.8,492.4,442.3]],"pa1",185,"Pa175-176"],[96,[[499.4,426.8,535.9,442.3]],"pa2",12,"Pa202"],[96,[[72.1,459.0,148.3,474.5]],"pa6",161,"Pa1151-1153"],[96,[[349.3,362.4,427.4,377.9]],"t10",52,"10T 52:19-21"],[97,[[171.2,72.6,247.4,88.1]],"pa6",153,"Pa1143-1145"],[97,[[76.8,394.6,113.3,410.1]],"pa1",186,"Pa176"],[97,[[120.3,394.6,163.8,410.1]],"pa6",153,"Pa1143"],[97,[[180.9,426.8,217.5,442.3]],"pa2",11,"Pa201"],[97,[[264.9,169.2,336.1,184.7]],"t1",49,"1T 49:20-22"],[97,[[480.7,298.0,500.5,313.5],[72.1,330.2,104.8,345.7]],"t6",68,"6T 68:25"],[97,[[76.8,523.4,166.6,538.9]],"t5",27,"5T 27:22-29:19"],[97,[[174.7,523.4,231.9,538.9]],"t6",81,"6T 81:3-8"],[101,[[476.4,343.2,524.6,358.7],[72.1,375.4,100.1,390.9]],"pa6",150,"Pa1140- 1143"],[101,[[141.7,407.6,185.2,423.1]],"pa6",153,"Pa1143"],[101,[[474.5,407.6,518.0,423.1]],"pa7",21,"Pa1211"],[101,[[243.6,439.8,287.1,455.3]],"pa6",154,"Pa1144"],[101,[[429.8,472.0,459.3,487.5]],"pa1",80,"Pa70"],[101,[[466.3,472.0,502.8,487.5]],"pa1",158,"Pa148"],[101,[[72.1,504.2,108.6,519.7]],"pa3",102,"Pa492"],[101,[[115.6,504.2,152.2,519.7]],"pa3",125,"Pa515"],[101,[[159.2,504.2,195.7,519.7]],"pa5",127,"Pa917"],[101,[[344.3,375.4,422.4,390.9]],"t10",52,"10T 52:19-21"],[101,[[486.6,633.0,506.4,648.5],[72.1,665.2,123.4,680.7]],"t7",35,"7T 35:14-23"],[101,[[130.4,665.2,193.4,680.7]],"t7",41,"41:25-42:1"],[101,[[200.4,665.2,233.1,680.7]],"t7",45,"45:16"],[101,[[240.1,665.2,272.7,680.7]],"t7",46,"46:14"],[102,[[104.4,104.8,166.6,120.3]],"pa1",145,"Pa135-137"],[102,[[173.6,104.8,235.8,120.3]],"pa1",182,"Pa172-174"],[102,[[242.8,104.8,279.3,120.3]],"pa2",13,"Pa203"],[102,[[286.3,104.8,322.8,120.3]],"pa4",63,"Pa653"],[102,[[329.8,104.8,392.0,120.3]],"pa4",104,"Pa694-695"],[102,[[399.0,104.8,435.6,120.3]],"pa4",152,"Pa742"],[102,[[320.5,169.2,398.3,184.7]],"pa1",209,"Pa199-Pa200"],[102,[[266.5,298.0,310.0,313.5]],"pa6",153,"Pa1143"],[102,[[490.0,362.4,526.5,377.9]],"pa1",186,"Pa176"],[102,[[72.1,394.6,149.8,410.1]],"pa1",208,"Pa198-Pa200"],[102,[[156.8,394.6,219.0,410.1]],"pa4",81,"Pa671-678"],[102,[[226.0,394.6,317.8,410.1]],"pa6",161,"Pa1151-Pa1153"],[102,[[72.1,426.8,115.6,442.3]],"pa6",153,"Pa1143"],[102,[[474.9,426.8,523.1,442.3]],"pa1",75,"Pa65-66"],[102,[[72.1,459.0,101.6,474.5]],"pa1",80,"Pa70"],[102,[[108.6,459.0,152.2,474.5]],"pa6",153,"Pa1143"],[102,[[159.2,459.0,195.7,474.5]],"pa3",101,"Pa491"],[102,[[202.7,459.0,239.3,474.5]],"pa3",125,"Pa515"],[102,[[246.3,459.0,282.8,474.5]],"pa5",127,"Pa917"],[102,[[76.8,555.6,120.3,571.1]],"pa6",153,"Pa1143"],[102,[[291.4,587.8,320.9,603.3]],"pa1",76,"Pa66"],[102,[[327.9,587.8,357.4,603.3]],"pa1",80,"Pa70"],[102,[[364.4,587.8,408.0,603.3]],"pa6",173,"Pa1163"],[102,[[123.0,201.4,212.8,216.9]],"t5",27,"5T 27:22-28:12"],[103,[[326.4,72.6,362.9,88.1]],"pa1",190,"Pa180"],[103,[[328.2,459.0,404.4,474.5]],"pa6",171,"Pa1161-1163"],[103,[[411.4,459.0,455.0,474.5]],"pa6",177,"Pa1167"],[103,[[295.7,491.2,339.2,506.7]],"pa6",183,"Pa1173"],[103,[[107.5,555.6,183.7,571.1]],"pa6",171,"Pa1161-1162"],[103,[[265.9,688.4,307.9,703.9]],"pa6",166,"Pa1156"],[103,[[314.9,688.4,356.9,703.9]],"pa6",170,"Pa1160"],[103,[[363.9,688.4,405.9,703.9]],"pa6",201,"Pa1191"],[103,[[76.8,72.6,147.9,88.1]],"t1",11,"1T 11:17-18"],[103,[[154.9,72.6,192.2,88.1]],"t1",12,"12:1-2"],[103,[[199.2,72.6,250.6,88.1]],"t1",38,"38:20-21"],[103,[[257.6,72.6,308.9,88.1]],"t1",28,"28:17-20"],[103,[[392.8,137.0,450.0,152.5]],"t5",28,"5T 28:3-5"],[103,[[466.3,137.0,530.4,152.5]],"t1",51,"1T 51:7-14"],[103,[[76.8,169.2,147.9,184.7]],"t6",67,"6T 67:17-20"],[104,[[480.8,670.1,529.0,685.6]],"pa1",42,"Pa32-33"],[104,[[346.2,702.3,394.4,717.8]],"pa1",74,"Pa64-65"],[105,[[192.6,72.6,254.8,88.1]],"pa2",47,"Pa237-238"],[105,[[484.6,72.6,525.8,88.1],[72.1,104.8,93.1,120.3]],"pa4",42,"Pa632- 830"],[105,[[76.8,169.2,125.0,184.7]],"pa1",73,"Pa63-70"],[105,[[378.9,169.2,441.1,184.7]],"pa1",145,"Pa135-137"],[105,[[448.1,169.2,510.3,184.7]],"pa4",104,"Pa694-695"],[105,[[72.1,201.4,108.6,216.9]],"pa4",152,"Pa742"],[105,[[306.5,201.4,336.1,216.9]],"pa1",80,"Pa70"],[105,[[343.1,201.4,379.6,216.9]],"pa1",158,"Pa148"],[105,[[344.0,426.8,387.5,442.3]],"pa6",153,"Pa1143"],[105,[[461.4,459.0,512.0,474.5],[90.1,491.2,133.6,506.7]],"pa6",154,"Pa1144– Pa1145"],[105,[[155.4,523.4,199.0,538.9]],"pa6",183,"Pa1173"],[105,[[263.5,523.4,307.0,538.9]],"pa6",195,"Pa1185"],[105,[[314.0,523.4,357.6,538.9]],"pa6",198,"Pa1188"],[105,[[429.2,684.4,467.3,699.9]],"ra1",112,"Ra112"],[105,[[434.5,104.8,512.6,120.3]],"t10",14,"10T 14:12-22"],[105,[[515.0,652.2,538.3,667.7],[90.1,684.4,134.4,699.9]],"t10",23,"10T 23:4-12"],[106,[[352.2,201.4,381.7,216.9]],"pa1",76,"Pa66"],[106,[[388.7,201.4,418.2,216.9]],"pa1",80,"Pa70"],[106,[[425.2,201.4,468.8,216.9]],"pa6",173,"Pa1163"],[106,[[261.6,265.8,298.1,281.3]],"pa1",190,"Pa180"],[106,[[94.8,298.0,171.0,313.5]],"pa6",171,"Pa1161-1163"],[106,[[178.0,298.0,221.5,313.5]],"pa6",177,"Pa1167"],[106,[[218.3,652.2,254.8,667.7]],"pa2",67,"Pa257"],[106,[[433.0,233.6,504.1,249.1]],"t1",11,"1T 11:17-18"],[106,[[90.1,265.8,127.4,281.3]],"t1",12,"12:1-2"],[106,[[134.4,265.8,185.7,281.3]],"t1",38,"38:20-21"],[106,[[192.7,265.8,244.1,281.3]],"t1",28,"28:17-20"],[106,[[334.7,491.2,417.5,506.7]],"t5",27,"5T 27:22-28:5"],[106,[[433.8,491.2,497.9,506.7]],"t1",51,"1T 51:7-14"],[106,[[514.3,491.2,534.1,506.7],[90.1,523.4,141.4,538.9]],"t6",67,"6T 67:17-20"],[108,[[210.9,694.3,275.0,709.8]],"t1",51,"1T 51:7-14"],[109,[[198.1,324.0,234.6,339.5]],"pa2",83,"Pa273"],[109,[[494.9,478.8,514.7,494.3],[72.1,511.0,116.4,526.5]],"t4",17,"4T 17:1-10"],[109,[[123.4,511.0,160.7,526.5]],"t4",26,"26:1-3"],[109,[[167.7,511.0,219.1,526.5]],"t4",88,"88:20-23"],[111,[[356.4,587.8,392.9,603.3]],"pa2",60,"Pa250"],[115,[[270.9,298.0,307.4,313.5]],"pa3",87,"Pa477"],[115,[[337.0,394.6,373.5,410.1]],"pa3",113,"Pa503"],[115,[[473.8,394.6,510.4,410.1]],"pa4",41,"Pa631"],[115,[[429.1,491.2,465.6,506.7]],"pa3",200,"Pa590"],[115,[[472.6,491.2,509.2,506.7]],"pa3",202,"Pa592"],[115,[[362.2,523.4,398.8,538.9]],"pa3",84,"Pa474"],[115,[[333.5,233.6,423.3,249.1]],"t6",31,"6T 31:16-32:21"],[115,[[430.3,233.6,467.6,249.1]],"t6",51,"51:4-7"],[115,[[483.9,233.6,534.1,249.1],[90.1,265.8,108.8,281.3]],"t7",4,"7T 4:21- 5:6"],[115,[[137.9,298.0,183.4,313.5]],"t4",17,"4T 17:1"],[115,[[141.8,394.6,206.0,410.1]],"t7",16,"7T 16:2-16"],[115,[[222.3,394.6,298.1,410.1]],"t6",47,"6T 47:1-51:7"],[115,[[326.1,491.2,390.2,506.7]],"t7",16,"7T 16:2-16"],[115,[[90.1,523.4,161.2,538.9]],"t3",152,"3T 152:3-24"],[115,[[261.5,523.4,332.7,538.9]],"t4",27,"4T 27:22-25"],[115,[[184.6,587.8,230.0,603.3]],"t7",53,"7T 53:2"],[115,[[237.0,587.8,269.7,603.3]],"t7",53,"53:15"],[116,[[186.9,394.6,249.1,410.1]],"pa3",100,"Pa490-917"],[116,[[384.8,104.8,444.3,120.3]],"t5",126,"5T 126:10"],[116,[[151.2,137.0,203.6,152.5]],"t5",127,"5T 127:5"],[116,[[353.4,169.2,436.2,184.7]],"t7",11,"7T 11:11-12:7"],[116,[[160.5,233.6,231.6,249.1]],"t4",89,"4T 89:11-24"],[116,[[238.6,233.6,264.3,249.1]],"t4",92,"92:7"],[116,[[271.3,233.6,296.9,249.1]],"t4",93,"93:7"],[116,[[313.3,233.6,384.4,249.1]],"t7",29,"7T 29:15-20"],[116,[[517.0,265.8,536.8,281.3],[90.1,298.0,167.1,313.5]],"t4",124,"4T 124:19-125:5"],[116,[[94.8,330.2,191.6,345.7]],"t4",129,"4T 129:22-130:3"],[116,[[183.4,362.4,266.2,377.9]],"t7",14,"7T 14:18-15:2"],[116,[[266.6,394.6,323.7,410.1]],"t4",70,"4T 70:5-7"],[116,[[330.7,394.6,400.7,410.1]],"t4",72,"72:18-73:24"],[116,[[407.7,394.6,484.7,410.1]],"t4",107,"107:14-108:8"],[116,[[275.2,426.8,353.3,442.3]],"t4",101,"4T 101:12-19"],[116,[[346.3,523.4,424.4,538.9]],"t6",119,"6T 119:20-22"],[116,[[440.7,523.4,504.9,538.9]],"t5",160,"5T 160:4-6"],[116,[[259.6,555.6,356.4,571.1]],"t6",117,"6T 117:15-118:1"],[116,[[372.7,555.6,441.5,571.1]],"t7",6,"7T 6:1-12:7"],[117,[[281.0,104.8,357.2,120.3]],"pa6",153,"Pa1143-1145"],[117,[[364.2,104.8,400.7,120.3]],"pa1",186,"Pa176"],[117,[[407.7,104.8,469.9,120.3]],"pa1",209,"Pa199-201"],[117,[[179.5,201.4,216.1,216.9]],"pa2",11,"Pa201"],[118,[[349.4,233.6,379.0,249.1]],"pa1",76,"Pa66"],[118,[[386.0,233.6,415.5,249.1]],"pa1",80,"Pa70"],[118,[[422.5,233.6,466.0,249.1]],"pa6",173,"Pa1163"],[118,[[94.8,298.0,131.3,313.5]],"pa1",190,"Pa180"],[118,[[212.2,362.4,288.4,377.9]],"pa6",171,"Pa1161-1163"],[118,[[295.4,362.4,338.9,377.9]],"pa6",177,"Pa1167"],[118,[[345.9,362.4,389.4,377.9]],"pa6",183,"Pa1173"],[118,[[396.4,362.4,440.0,377.9]],"pa6",195,"Pa1185"],[118,[[253.8,265.8,324.9,281.3]],"t1",11,"1T 11:17-18"],[118,[[331.9,265.8,369.2,281.3]],"t1",12,"12:1-2"],[118,[[376.2,265.8,427.6,281.3]],"t1",38,"38:20-21"],[118,[[434.6,265.8,485.9,281.3]],"t1",28,"28:17-20"],[118,[[477.3,426.8,534.5,442.3]],"t5",28,"5T 28:3-5"],[118,[[277.5,459.0,348.6,474.5]],"t1",51,"1T 51:12-14"],[118,[[364.9,459.0,429.1,474.5]],"t1",51,"1T 51:7-14"],[118,[[445.4,459.0,516.6,474.5]],"t6",67,"6T 67:17-20"],[119,[[133.3,72.6,162.8,88.1]],"pa1",80,"Pa70"],[119,[[169.8,72.6,246.0,88.1]],"pa6",153,"Pa1143-1144"],[120,[[226.2,362.4,262.7,377.9]],"pa1",186,"Pa176"],[120,[[269.7,362.4,347.4,377.9]],"pa1",209,"Pa199-Pa200"],[120,[[94.8,394.6,138.3,410.1]],"pa6",161,"Pa1151"],[120,[[153.5,426.8,243.3,442.3]],"t5",27,"5T 27:22-28:12"],[120,[[250.3,426.8,301.6,442.3]],"t5",29,"29:14-19"],[120,[[471.9,459.0,529.0,474.5]],"t6",81,"6T 81:3-8"],[121,[[259.9,491.2,322.1,506.7]],"pa3",73,"Pa463-465"],[124,[[277.8,426.8,326.0,442.3]],"pa1",42,"Pa32-33"],[124,[[76.8,491.2,125.0,506.7]],"pa1",73,"Pa63-70"],[124,[[132.0,491.2,194.2,506.7]],"pa1",145,"Pa135-138"],[124,[[201.2,491.2,263.4,506.7]],"pa1",157,"Pa147-148"],[124,[[270.4,491.2,332.6,506.7]],"pa1",182,"Pa172-179"],[124,[[339.6,491.2,376.1,506.7]],"pa2",24,"Pa214"],[124,[[448.4,523.4,510.6,538.9]],"pa2",47,"Pa237-238"],[124,[[347.8,555.6,410.0,571.1]],"pa5",14,"Pa804-807"],[124,[[266.5,555.6,330.3,571.1]],"ra601",8,"Ra608-611"],[124,[[322.4,624.0,377.6,639.5]],"ra1",95,"Ra95-102"],[124,[[384.6,624.0,446.8,639.5]],"ra1",113,"Ra113-122"],[124,[[453.8,624.0,490.3,639.5]],"ra1",200,"Ra200"],[124,[[497.3,624.0,533.8,639.5]],"ra201",23,"Ra223"],[124,[[72.1,640.1,108.6,655.6]],"ra201",31,"Ra231"],[124,[[115.6,640.1,152.2,655.6]],"ra201",35,"Ra235"],[124,[[159.2,640.1,195.7,655.6]],"ra201",42,"Ra242"],[124,[[331.1,640.1,393.2,655.6]],"ra801",46,"Ra846-863"],[124,[[504.4,640.1,533.9,655.6]],"ra1",15,"Ra15"],[124,[[72.1,656.2,120.3,671.7]],"ra1",19,"Ra19-39"],[124,[[373.4,656.2,410.0,671.7]],"ra601",168,"Ra768"],[124,[[417.0,656.2,479.2,671.7]],"ra601",170,"Ra770-786"],[124,[[127.7,672.3,164.2,687.8]],"ra201",140,"Ra340"],[124,[[171.2,672.3,233.4,687.8]],"ra201",143,"Ra343-359"],[124,[[381.5,672.3,443.7,687.8]],"ra801",67,"Ra867-884"],[124,[[451.1,672.3,487.6,687.8]],"ra801",91,"Ra891"],[124,[[337.6,688.4,399.8,703.9]],"ra801",182,"Ra982-995"],[124,[[72.1,704.5,134.3,720.0]],"ra801",135,"Ra935-948"],[125,[[72.1,265.8,108.6,281.3]],"pa2",67,"Pa257"],[125,[[322.4,543.5,377.6,559.0]],"ra1",95,"Ra95-102"],[125,[[384.6,543.5,446.8,559.0]],"ra1",117,"Ra117-118"],[125,[[453.8,543.5,490.3,559.0]],"ra1",200,"Ra200"],[125,[[497.3,543.5,533.8,559.0]],"ra201",23,"Ra223"],[125,[[72.1,559.6,108.6,575.1]],"ra201",31,"Ra231"],[125,[[115.6,559.6,152.2,575.1]],"ra201",35,"Ra235"],[125,[[159.2,559.6,195.7,575.1]],"ra201",42,"Ra242"],[125,[[331.1,559.6,393.2,575.1]],"ra801",48,"Ra848-850"],[125,[[400.2,559.6,436.8,575.1]],"ra801",63,"Ra863"],[125,[[96.6,575.7,126.1,591.2]],"ra1",15,"Ra15"],[125,[[133.1,575.7,181.3,591.2]],"ra1",20,"Ra20-24"],[125,[[434.5,575.7,471.0,591.2]],"ra601",168,"Ra768"],[125,[[478.0,575.7,519.2,591.2],[72.1,591.8,93.1,607.3]],"ra601",170,"Ra770- 771"],[125,[[100.1,591.8,162.3,607.3]],"ra601",175,"Ra775-779"],[125,[[274.6,591.8,336.8,607.3]],"ra201",146,"Ra346-348"],[125,[[484.9,591.8,526.1,607.3],[72.1,607.9,93.1,623.4]],"ra801",70,"Ra870- 871"],[125,[[100.1,607.9,136.6,623.4]],"ra801",74,"Ra874"],[125,[[437.2,607.9,473.7,623.4]],"ra801",182,"Ra982"],[125,[[480.7,607.9,521.9,623.4],[72.1,624.0,93.1,639.5]],"ra801",189,"Ra989- 991"],[125,[[229.1,624.0,265.6,639.5]],"ra801",136,"Ra936"],[125,[[272.6,624.0,309.1,639.5]],"ra801",141,"Ra941"],[125,[[412.0,624.0,488.5,639.5]],"t10",14,"10T 14:12-21"],[125,[[495.9,624.0,521.9,639.5],[72.1,640.1,108.6,655.6]],"t11",4,"11T 4:8-14"],[125,[[224.4,640.1,304.9,655.6]],"t12",3,"12T 3:10-4:11"],[125,[[311.9,640.1,359.3,655.6]],"t12",4,"4:15-5:4"],[126,[[212.5,169.2,249.0,184.7]],"pa2",67,"Pa257"],[126,[[273.5,459.0,310.0,474.5]],"pa2",57,"Pa247"],[126,[[138.2,491.2,200.4,506.7]],"pa2",81,"Pa271-272"],[126,[[479.2,426.8,517.3,442.3]],"ra1",113,"Ra113"],[126,[[408.0,104.8,472.2,120.3]],"t10",6,"10T 6:5-10"],[126,[[488.5,104.8,515.3,120.3],[72.1,137.0,123.4,152.5]],"t12",22,"12T 22:24-25"],[127,[[248.6,364.2,286.7,379.7]],"ra201",49,"Ra249"],[127,[[293.7,364.2,357.5,379.7]],"ra201",50,"Ra250-251"],[127,[[322.4,607.9,370.6,623.4]],"ra1",95,"Ra95-96"],[127,[[377.6,607.9,439.8,623.4]],"ra1",113,"Ra113-118"],[127,[[126.5,624.0,188.7,639.5]],"ra801",55,"Ra855-863"],[127,[[299.9,624.0,329.4,639.5]],"ra1",15,"Ra15"],[127,[[336.4,624.0,384.6,639.5]],"ra1",20,"Ra20-25"],[127,[[391.6,624.0,421.1,639.5]],"ra1",27,"Ra27"],[127,[[428.1,624.0,457.6,639.5]],"ra1",33,"Ra33"],[127,[[256.8,640.1,293.3,655.6]],"ra601",168,"Ra768"],[127,[[300.3,640.1,362.5,655.6]],"ra601",171,"Ra771-772"],[127,[[369.5,640.1,406.0,655.6]],"ra601",177,"Ra777"],[127,[[413.0,640.1,475.2,655.6]],"ra601",179,"Ra779-781"],[127,[[127.7,656.2,164.2,671.7]],"ra201",143,"Ra343"],[127,[[171.2,656.2,233.4,671.7]],"ra201",147,"Ra347-348"],[127,[[240.4,656.2,302.6,671.7]],"ra201",151,"Ra351-353"],[127,[[309.6,656.2,346.1,671.7]],"ra201",156,"Ra356"],[127,[[353.1,656.2,389.6,671.7]],"ra201",159,"Ra359"],[127,[[72.1,672.3,108.6,687.8]],"ra801",71,"Ra871"],[127,[[115.6,672.3,193.3,687.8]],"ra801",77,"Ra877-Ra881"],[127,[[200.3,672.3,236.9,687.8]],"ra801",91,"Ra891"],[127,[[72.1,688.4,108.6,703.9]],"ra801",182,"Ra982"],[127,[[115.6,688.4,152.2,703.9]],"ra801",187,"Ra987"],[127,[[288.1,688.4,324.7,703.9]],"ra801",141,"Ra941"],[127,[[427.5,688.4,515.0,703.9]],"t10",44,"10T 44:24-45:9"],[127,[[72.1,704.5,148.7,720.0]],"t10",52,"10T 52:15-21"],[128,[[144.0,230.5,182.1,246.0]],"ra201",49,"Ra249"],[128,[[189.1,230.5,220.2,246.0]],"ra1",24,"Ra24"],[128,[[227.2,230.5,277.0,246.0]],"ra1",95,"Ra95-97"],[128,[[284.0,230.5,322.1,246.0]],"ra1",115,"Ra115"],[128,[[329.1,230.5,367.2,246.0]],"ra601",45,"Ra645"],[128,[[143.3,262.7,181.4,278.2]],"ra201",47,"Ra247"],[128,[[275.1,262.7,313.2,278.2]],"ra201",49,"Ra249"],[128,[[457.1,423.7,528.3,439.2]],"t1",11,"1T 11:17-18"],[128,[[494.8,455.9,514.6,471.4],[90.1,488.1,127.4,503.6]],"t1",12,"1T 12:1-2"],[128,[[305.9,552.5,377.0,568.0]],"t1",38,"1T 38:20-21"],[128,[[331.5,649.1,402.7,664.6]],"t1",28,"1T 28:17-20"],[129,[[114.5,307.9,144.0,323.4]],"pa1",76,"Pa66"],[129,[[151.0,307.9,180.5,323.4]],"pa1",80,"Pa70"],[129,[[369.2,372.3,432.9,387.8]],"ra201",50,"Ra250-251"],[129,[[440.7,404.5,471.8,420.0]],"ra1",22,"Ra22"],[129,[[478.8,404.5,516.9,420.0]],"ra201",156,"Ra356"],[129,[[322.4,543.5,370.6,559.0]],"ra1",95,"Ra95-97"],[129,[[377.6,543.5,439.8,559.0]],"ra1",114,"Ra114-115"],[129,[[446.8,543.5,483.3,559.0]],"ra201",49,"Ra249"],[129,[[126.5,559.6,156.0,575.1]],"ra1",15,"Ra15"],[129,[[163.0,559.6,211.2,575.1]],"ra1",21,"Ra21-24"],[129,[[218.2,559.6,247.8,575.1]],"ra1",28,"Ra28"],[129,[[254.8,559.6,284.3,575.1]],"ra1",33,"Ra33"],[129,[[72.1,575.7,108.6,591.2]],"ra601",168,"Ra768"],[129,[[115.6,575.7,177.8,591.2]],"ra601",171,"Ra771-772"],[129,[[184.8,575.7,247.0,591.2]],"ra601",179,"Ra779-782"],[129,[[359.3,575.7,395.9,591.2]],"ra201",148,"Ra348"],[129,[[402.9,575.7,439.4,591.2]],"ra201",152,"Ra352"],[129,[[446.4,575.7,482.9,591.2]],"ra201",156,"Ra356"],[129,[[489.9,575.7,526.4,591.2]],"ra601",45,"Ra645"],[129,[[181.7,591.8,218.2,607.3]],"ra801",77,"Ra877"],[129,[[106.7,607.9,143.2,623.4]],"ra801",182,"Ra982"],[129,[[150.2,607.9,186.7,623.4]],"ra801",187,"Ra987"],[129,[[322.7,607.9,359.2,623.4]],"ra801",141,"Ra941"],[129,[[322.4,624.0,351.9,639.5]],"ra1",96,"Ra96"],[129,[[358.9,624.0,421.1,639.5]],"ra1",114,"Ra114-115"],[129,[[428.5,624.0,490.7,639.5]],"ra201",50,"Ra250-251"],[129,[[175.9,640.1,205.4,655.6]],"ra1",15,"Ra15"],[129,[[212.4,640.1,241.9,655.6]],"ra1",22,"Ra22"],[129,[[248.9,640.1,278.4,655.6]],"ra1",28,"Ra28"],[129,[[285.4,640.1,315.0,655.6]],"ra1",33,"Ra33"],[129,[[127.7,656.2,164.2,671.7]],"ra601",168,"Ra768"],[129,[[167.7,656.2,229.9,671.7]],"ra601",171,"Ra771-772"],[129,[[236.9,656.2,299.1,671.7]],"ra601",179,"Ra779-780"],[129,[[411.4,656.2,473.6,671.7]],"ra201",151,"Ra351-353"],[129,[[481.0,656.2,517.5,671.7]],"ra201",156,"Ra356"],[129,[[72.1,672.3,134.3,687.8]],"ra601",40,"Ra640-641"],[129,[[251.3,672.3,287.8,687.8]],"ra801",81,"Ra881"],[129,[[126.5,688.4,163.0,703.9]],"ra801",182,"Ra982"],[129,[[170.0,688.4,206.5,703.9]],"ra801",192,"Ra992"],[129,[[342.5,688.4,379.0,703.9]],"ra801",141,"Ra941"],[129,[[462.1,607.9,524.7,623.4]],"t10",45,"10T 45:7-9"],[129,[[481.9,688.4,507.9,703.9],[72.1,704.5,122.6,720.0]],"t10",52,"10T 52:15-18"],[130,[[264.5,246.6,302.6,262.1]],"ra201",42,"Ra242"],[130,[[310.8,278.8,348.9,294.3]],"ra201",49,"Ra249"],[130,[[322.4,624.0,370.6,639.5]],"ra1",95,"Ra95-97"],[130,[[377.6,624.0,439.8,639.5]],"ra1",101,"Ra101-103"],[130,[[446.8,624.0,483.3,639.5]],"ra1",106,"Ra106"],[130,[[490.3,624.0,531.5,639.5],[72.1,640.1,93.1,655.6]],"ra1",114,"Ra114- 115"],[130,[[100.1,640.1,162.3,655.6]],"ra1",117,"Ra117-118"],[130,[[169.3,640.1,205.8,655.6]],"ra1",121,"Ra121"],[130,[[212.8,640.1,249.3,655.6]],"ra1",128,"Ra128"],[130,[[384.7,640.1,421.2,655.6]],"ra801",59,"Ra859"],[130,[[72.1,656.2,101.6,671.7]],"ra1",15,"Ra15"],[130,[[108.6,656.2,138.2,671.7]],"ra1",23,"Ra23"],[130,[[145.2,656.2,174.7,671.7]],"ra1",28,"Ra28"],[130,[[181.7,656.2,211.2,671.7]],"ra1",33,"Ra33"],[130,[[218.2,656.2,266.4,671.7]],"ra1",50,"Ra50-52"],[130,[[72.1,672.3,108.6,687.8]],"ra601",168,"Ra768"],[130,[[115.6,672.3,177.8,687.8]],"ra601",171,"Ra771-773"],[130,[[184.8,672.3,247.0,687.8]],"ra601",180,"Ra780-786"],[130,[[359.3,672.3,421.5,687.8]],"ra201",143,"Ra343-345"],[130,[[428.5,672.3,490.7,687.8]],"ra201",156,"Ra356-357"],[130,[[497.7,672.3,534.2,687.8]],"ra201",159,"Ra359"],[130,[[72.1,688.4,134.3,703.9]],"ra201",174,"Ra374-379"],[130,[[251.3,688.4,313.5,703.9]],"ra801",68,"Ra868-884"],[130,[[151.4,704.5,187.9,720.0]],"ra801",182,"Ra982"],[130,[[194.9,704.5,257.1,720.0]],"ra801",187,"Ra987-989"],[130,[[393.0,704.5,455.2,720.0]],"ra801",143,"Ra943-944"],[130,[[462.2,704.5,524.4,720.0]],"ra801",146,"Ra946-947"],[130,[[415.8,472.0,494.0,487.5]],"t10",65,"10T 65:14-23"],[131,[[296.8,214.4,334.9,229.9]],"ra201",62,"Ra262"],[131,[[224.5,246.6,288.3,262.1]],"ra201",31,"Ra231-234"],[131,[[295.3,246.6,333.4,262.1]],"ra201",71,"Ra271"],[131,[[216.7,343.2,280.5,358.7]],"ra201",31,"Ra231-232"],[131,[[322.4,607.9,384.6,623.4]],"ra1",100,"Ra100-101"],[131,[[391.6,607.9,428.1,623.4]],"ra1",105,"Ra105"],[131,[[435.1,607.9,497.3,623.4]],"ra1",113,"Ra113-115"],[131,[[72.1,624.0,134.3,639.5]],"ra1",117,"Ra117-120"],[131,[[141.3,624.0,177.8,639.5]],"ra201",62,"Ra262"],[131,[[313.2,624.0,375.3,639.5]],"ra801",55,"Ra855-863"],[131,[[486.5,624.0,516.0,639.5]],"ra1",15,"Ra15"],[131,[[72.1,640.1,120.3,655.6]],"ra1",20,"Ra20-22"],[131,[[127.3,640.1,156.8,655.6]],"ra1",28,"Ra28"],[131,[[163.8,640.1,193.3,655.6]],"ra1",33,"Ra33"],[131,[[446.5,640.1,483.1,655.6]],"ra601",168,"Ra768"],[131,[[490.1,640.1,531.3,655.6],[72.1,656.2,93.1,671.7]],"ra601",171,"Ra771- 773"],[131,[[100.1,656.2,162.3,671.7]],"ra601",178,"Ra778-786"],[131,[[274.6,656.2,336.8,671.7]],"ra201",143,"Ra343-344"],[131,[[343.8,656.2,406.0,671.7]],"ra201",147,"Ra347-348"],[131,[[413.0,656.2,475.2,671.7]],"ra201",150,"Ra350-352"],[131,[[482.2,656.2,523.4,671.7],[72.1,672.3,93.1,687.8]],"ra201",154,"Ra354- 355"],[131,[[100.1,672.3,136.6,687.8]],"ra201",158,"Ra358"],[131,[[253.6,672.3,315.8,687.8]],"ra801",68,"Ra868-869"],[131,[[322.8,672.3,385.0,687.8]],"ra801",74,"Ra874-884"],[131,[[241.2,688.4,277.7,703.9]],"ra801",182,"Ra982"],[131,[[285.1,688.4,347.2,703.9]],"ra801",192,"Ra992-995"],[131,[[483.2,688.4,524.4,703.9],[72.1,704.5,108.6,720.0]],"ra801",140,"Ra940- Ra947"],[131,[[76.8,375.4,145.6,390.9]],"t10",8,"10T 8:3-9:7"],[131,[[211.3,704.5,284.8,720.0]],"t10",8,"10T 8:3-16:9"],[132,[[322.4,656.2,358.9,671.7]],"ra1",106,"Ra106"],[132,[[365.9,656.2,428.1,671.7]],"ra1",119,"Ra119-121"],[132,[[435.1,656.2,497.3,671.7]],"ra1",128,"Ra128-131"],[132,[[175.5,672.3,212.0,687.8]],"ra801",60,"Ra860"],[132,[[323.2,672.3,352.7,687.8]],"ra1",15,"Ra15"],[132,[[144.4,688.4,180.9,703.9]],"ra601",168,"Ra768"],[132,[[187.9,688.4,224.4,703.9]],"ra601",173,"Ra773"],[132,[[231.4,688.4,293.6,703.9]],"ra601",182,"Ra782-786"],[132,[[406.0,688.4,442.5,703.9]],"ra201",146,"Ra346"],[132,[[280.5,704.5,317.0,720.0]],"ra801",182,"Ra982"],[132,[[453.0,704.5,515.1,720.0]],"ra801",140,"Ra940-948"],[132,[[205.5,298.0,295.3,313.5]],"t12",37,"12T 37:19-38:2"],[133,[[322.4,656.2,384.6,671.7]],"ra1",120,"Ra120-121"],[133,[[495.8,656.2,525.3,671.7]],"ra1",33,"Ra33"],[133,[[317.8,672.3,354.4,687.8]],"ra601",183,"Ra783"],[133,[[466.7,672.3,503.2,687.8]],"ra201",144,"Ra344"],[133,[[72.1,688.4,108.6,703.9]],"ra201",156,"Ra356"],[133,[[256.7,688.4,293.3,703.9]],"ra801",69,"Ra869"],[133,[[126.5,704.5,163.0,720.0]],"ra801",182,"Ra982"],[133,[[299.0,704.5,335.5,720.0]],"ra801",138,"Ra938"],[133,[[342.5,704.5,404.7,720.0]],"ra801",143,"Ra943-944"],[137,[[453.5,131.9,517.2,147.4]],"ra1",125,"Ra125-150"],[137,[[235.4,148.0,299.1,163.5]],"ra201",151,"Ra351-380"],[137,[[306.1,148.0,344.2,163.5]],"ra601",168,"Ra768"],[138,[[319.5,463.6,356.0,479.1]],"pa2",11,"Pa201"],[138,[[251.5,228.3,315.2,243.8]],"ra201",170,"Ra370-379"],[138,[[322.2,228.3,386.0,243.8]],"ra1",128,"Ra128-130"],[138,[[393.0,228.3,456.8,243.8]],"ra1",140,"Ra140-150"],[138,[[463.8,228.3,501.9,243.8]],"ra601",168,"Ra768"],[138,[[108.1,244.4,146.2,259.9]],"ra801",182,"Ra982"],[138,[[373.5,463.6,411.6,479.1]],"ra201",6,"Ra206"],[138,[[418.6,463.6,482.4,479.1]],"ra201",7,"Ra207-217"],[138,[[489.4,463.6,532.1,479.1],[90.1,495.8,111.1,511.3]],"ra201",72,"Ra272- 273"],[138,[[299.7,560.2,363.4,575.7]],"ra201",6,"Ra206-217"],[138,[[370.4,560.2,408.5,575.7]],"ra201",25,"Ra225"],[138,[[386.8,624.6,450.5,640.1]],"ra201",6,"Ra206-217"],[138,[[235.5,592.4,318.3,607.9]],"t3",71,"3T 71:14-72:3"],[139,[[488.2,201.4,536.4,216.9],[90.1,233.6,118.1,249.1]],"pa6",161,"Pa1151- 1152"],[139,[[414.7,233.6,451.3,249.1]],"pa1",186,"Pa176"],[139,[[458.3,233.6,501.8,249.1]],"pa6",163,"Pa1153"],[139,[[412.4,265.8,474.6,281.3]],"pa1",208,"Pa198-200"],[139,[[481.6,265.8,522.8,281.3],[90.1,298.0,111.1,313.5]],"pa4",81,"Pa671- 678"],[139,[[118.1,298.0,194.3,313.5]],"pa6",161,"Pa1151-1153"],[139,[[167.9,137.0,231.6,152.5]],"ra201",35,"Ra235-241"],[139,[[320.6,137.0,398.8,152.5]],"t5",119,"5T 119:19-20"],[139,[[494.5,394.6,514.3,410.1],[90.1,426.8,122.8,442.3]],"t6",68,"6T 68:25"],[139,[[94.8,459.0,184.6,474.5]],"t5",27,"5T 27:22-28:12"],[139,[[191.6,459.0,242.9,474.5]],"t5",29,"29:14-19"],[139,[[127.0,491.2,184.2,506.7]],"t6",81,"6T 81:3-8"],[140,[[249.4,565.5,292.9,581.0]],"pa6",153,"Pa1143"],[141,[[76.8,169.2,113.3,184.7]],"pa2",84,"Pa274"],[141,[[368.3,233.6,411.9,249.1]],"pa6",153,"Pa1143"],[141,[[152.8,431.7,216.5,447.2]],"ra201",168,"Ra368-370"],[141,[[223.5,431.7,287.3,447.2]],"ra1",130,"Ra130-132"],[141,[[294.3,431.7,332.4,447.2]],"ra601",168,"Ra768"],[141,[[339.4,431.7,377.5,447.2]],"ra801",182,"Ra982"],[142,[[272.8,201.4,302.4,216.9]],"pa1",76,"Pa66"],[142,[[309.4,201.4,338.9,216.9]],"pa1",80,"Pa70"],[142,[[477.0,233.6,520.5,249.1]],"pa6",154,"Pa1144"],[142,[[261.6,330.2,298.1,345.7]],"pa1",190,"Pa180"],[142,[[310.2,394.6,386.4,410.1]],"pa6",150,"Pa1140-1143"],[142,[[185.0,426.8,228.5,442.3]],"pa6",153,"Pa1143"],[142,[[94.8,491.2,171.0,506.7]],"pa6",171,"Pa1161-1164"],[142,[[178.0,491.2,221.5,506.7]],"pa6",177,"Pa1167"],[142,[[439.2,491.2,515.4,506.7]],"pa6",171,"Pa1161-1164"],[142,[[288.4,555.6,331.9,571.1]],"pa6",183,"Pa1173"],[142,[[433.0,298.0,504.1,313.5]],"t1",11,"1T 11:17-18"],[142,[[90.1,330.2,127.4,345.7]],"t1",12,"12:1-2"],[142,[[134.4,330.2,185.7,345.7]],"t1",38,"38:20-21"],[142,[[192.7,330.2,244.1,345.7]],"t1",28,"28:17-20"],[143,[[153.4,423.7,189.9,439.2]],"pa1",186,"Pa176"],[143,[[196.9,423.7,259.1,439.2]],"pa1",209,"Pa199-200"],[143,[[266.1,423.7,342.3,439.2]],"pa6",161,"Pa1151-1153"],[143,[[247.1,455.9,290.6,471.4]],"pa6",153,"Pa1143"],[144,[[221.8,330.2,258.3,345.7]],"pa2",84,"Pa274"],[144,[[108.1,528.3,171.9,543.8]],"ra201",166,"Ra366-368"],[144,[[178.9,528.3,217.0,543.8]],"ra1",132,"Ra132"],[144,[[224.0,528.3,262.1,543.8]],"ra601",168,"Ra768"],[144,[[269.1,528.3,307.2,543.8]],"ra801",182,"Ra982"],[144,[[255.6,650.9,338.4,666.4]],"t2",33,"2T 33:4-47:25"],[144,[[354.7,650.9,444.6,666.4]],"t6",66,"6T 66:17-68:25"],[144,[[451.6,650.9,514.5,666.4]],"t6",84,"84:6-101:6"],[145,[[248.2,426.8,312.0,442.3]],"ra201",72,"Ra272-273"],[145,[[319.0,426.8,357.1,442.3]],"ra201",25,"Ra225"],[145,[[94.3,72.6,184.1,88.1]],"t6",66,"6T 66:17-68:25"],[145,[[387.4,72.6,444.6,88.1]],"t6",81,"6T 81:3-8"],[145,[[290.2,265.8,380.0,281.3]],"t5",96,"5T 96:15-97:12"],[145,[[387.0,265.8,438.3,281.3]],"t5",98,"98:16-22"],[145,[[459.8,662.1,523.9,677.6],[72.1,694.3,111.8,709.8]],"t6",102,"6T 102:18- 105:22"],[146,[[336.0,362.4,372.6,377.9]],"pa2",84,"Pa274"],[146,[[290.8,496.1,354.5,511.6]],"ra201",165,"Ra365-366"],[146,[[361.5,496.1,425.3,511.6]],"ra1",134,"Ra134-135"],[146,[[432.3,496.1,470.4,511.6]],"ra601",168,"Ra768"],[146,[[477.4,496.1,515.5,511.6]],"ra801",182,"Ra982"],[146,[[293.3,650.9,383.1,666.4]],"t6",31,"6T 31:16-32:21"],[146,[[399.4,650.9,468.3,666.4]],"t7",4,"7T 4:21-5:6"],[147,[[345.0,523.4,408.8,538.9]],"ra201",72,"Ra272-273"],[147,[[161.5,104.8,214.0,120.3]],"t7",15,"7T 15:24"],[147,[[127.3,298.0,210.1,313.5]],"t7",39,"7T 39:23-40:4"],[148,[[258.0,362.4,294.5,377.9]],"pa2",84,"Pa274"],[148,[[246.0,528.3,309.8,543.8]],"ra201",162,"Ra362-365"],[148,[[316.8,528.3,380.6,543.8]],"ra1",135,"Ra135-138"],[148,[[387.6,528.3,425.7,543.8]],"ra601",168,"Ra768"],[148,[[432.7,528.3,470.8,543.8]],"ra801",182,"Ra982"],[150,[[94.8,137.0,132.9,152.5]],"ra201",26,"Ra226"],[150,[[255.7,233.6,293.8,249.1]],"ra201",27,"Ra227"],[150,[[94.8,362.4,158.5,377.9]],"ra201",28,"Ra228-229"],[150,[[442.3,459.0,480.4,474.5]],"ra201",29,"Ra229"],[150,[[462.5,652.2,500.6,667.7]],"ra201",30,"Ra230"],[151,[[340.9,137.0,404.6,152.5]],"ra201",72,"Ra272-273"],[151,[[411.6,137.0,449.7,152.5]],"ra201",6,"Ra206"],[151,[[280.1,629.9,369.9,645.4]],"t7",13,"7T 13:21-15:10"],[152,[[463.7,265.8,516.2,281.3]],"t5",127,"5T 127:5"],[152,[[228.1,298.0,285.3,313.5]],"t7",12,"7T 12:1-7"],[152,[[220.0,394.6,295.8,410.1]],"t4",17,"4T 17:1-18:8"],[152,[[302.8,394.6,340.1,410.1]],"t4",26,"26:2-3"],[153,[[382.5,607.9,417.5,623.4]],"pa3",100,"Pa490"],[153,[[424.5,607.9,459.5,623.4]],"pa5",127,"Pa917"],[153,[[256.7,656.2,291.7,671.7]],"pa3",100,"Pa490"],[153,[[298.7,656.2,333.7,671.7]],"pa5",127,"Pa917"],[153,[[411.3,137.0,494.1,152.5]],"t4",73,"4T 73:17-74:8"],[153,[[90.1,169.2,174.1,184.7]],"t4",124,"124:24-125:12"],[153,[[342.9,169.2,432.7,184.7]],"t4",71,"4T 71:18-72:12"],[153,[[439.7,169.2,498.0,184.7]],"t4",101,"101:18-19"],[153,[[90.1,201.4,167.1,216.9]],"t4",129,"129:14-130:3"],[153,[[414.0,233.6,485.1,249.1]],"t7",48,"7T 48:19-23"],[153,[[268.3,591.8,337.9,607.3]],"t7",50,"7T 50:13-15"],[153,[[259.3,607.9,314.9,623.4]],"t4",70,"4T 70:5-7"],[153,[[322.3,607.9,365.8,623.4]],"t4",73,"73:3-24"],[153,[[468.3,624.0,530.9,639.5],[72.1,640.1,86.1,655.6]],"t4",101,"4T 101:12- 19"],[153,[[76.8,656.2,157.2,671.7]],"t4",71,"4T 71:25-72:3"],[153,[[164.6,656.2,240.0,671.7]],"t4",107,"107:14-108:8"],[153,[[493.6,672.3,512.6,687.8],[72.1,688.4,147.5,703.9]],"t4",129,"4T 129:14-130:3"],[153,[[255.4,704.5,325.0,720.0]],"t4",125,"4T 125:2-12"],[154,[[441.2,137.0,512.3,152.5]],"t4",89,"4T 89:11-24"],[154,[[90.1,169.2,127.4,184.7]],"t4",92,"92:6-7"],[154,[[134.4,169.2,171.7,184.7]],"t4",93,"93:6-7"],[154,[[178.7,169.2,237.1,184.7]],"t4",108,"108:17-20"],[154,[[289.2,684.4,379.0,699.9]],"t6",31,"6T 31:16-32:21"],[155,[[336.0,555.6,372.6,571.1]],"pa2",84,"Pa274"],[155,[[218.7,169.2,289.9,184.7]],"t7",48,"7T 48:19-23"],[159,[[300.1,260.7,369.3,276.2]],"pa5",208,"Pa998-1049"],[159,[[376.3,260.7,452.5,276.2]],"pa6",113,"Pa1103-1113"],[159,[[459.5,260.7,535.8,276.2]],"pa6",60,"Pa1050-1102"],[159,[[224.1,276.8,300.3,292.3]],"pa6",124,"Pa1114-1125"],[159,[[307.3,276.8,383.5,292.3]],"pa7",22,"Pa1212-1232"],[164,[[454.6,252.5,530.9,268.0]],"pa6",136,"Pa1126-1138"],[164,[[76.8,413.5,139.0,429.0]],"pa3",68,"Pa458-462"],[164,[[292.5,528.0,368.8,543.5]],"pa6",137,"Pa1127-1129"],[165,[[462.1,169.2,505.7,184.7]],"pa6",138,"Pa1128"],[165,[[144.5,298.0,188.0,313.5]],"pa6",138,"Pa1128"],[165,[[94.8,426.8,171.0,442.3]],"pa6",137,"Pa1127-1128"],[165,[[370.0,523.4,413.5,538.9]],"pa6",138,"Pa1128"],[165,[[466.4,330.2,530.6,345.7],[90.1,362.4,104.1,377.9]],"t4",130,"4T 130:14- 22"],[165,[[185.0,459.0,249.1,474.5]],"t7",62,"7T 62:7-10"],[165,[[477.3,555.6,534.5,571.1],[90.1,587.8,122.8,603.3]],"t5",54,"5T 54:22- 59:23"],[165,[[236.7,587.8,307.8,603.3]],"t5",67,"5T 67:10-22"],[166,[[144.5,201.4,188.0,216.9]],"pa6",138,"Pa1128"],[166,[[144.5,426.8,188.0,442.3]],"pa6",139,"Pa1129"],[166,[[267.8,587.8,311.3,603.3]],"pa6",138,"Pa1128"],[166,[[466.4,587.8,502.9,603.3]],"pa3",69,"Pa459"],[166,[[320.2,72.6,403.0,88.1]],"t7",28,"7T 28:22-29:2"],[166,[[449.0,233.6,520.1,249.1]],"t4",89,"4T 89:11-24"],[166,[[90.1,265.8,127.4,281.3]],"t4",92,"92:6-7"],[166,[[134.4,265.8,171.7,281.3]],"t4",93,"93:6-7"],[166,[[178.7,265.8,237.1,281.3]],"t4",108,"108:17-20"],[166,[[120.8,298.0,178.0,313.5]],"t4",70,"4T 70:5-7"],[166,[[186.1,298.0,230.4,313.5]],"t4",73,"73:3-24"],[166,[[138.7,330.2,235.5,345.7]],"t4",124,"4T 124:8-125:12"],[166,[[513.2,330.2,533.0,345.7],[90.1,362.4,167.1,377.9]],"t4",129,"4T 129:14-130:3"],[166,[[504.1,426.8,523.9,442.3],[90.1,459.0,127.4,474.5]],"t6",81,"6T 81:3-8"],[166,[[402.3,459.0,492.1,474.5]],"t5",27,"5T 27:22-28:12"],[166,[[247.6,491.2,337.4,506.7]],"t5",96,"5T 96:15-97:12"],[167,[[515.1,72.6,534.9,88.1],[90.1,104.8,141.4,120.3]],"t5",141,"5T 141:4-11"],[167,[[431.8,589.6,502.9,605.1]],"t5",141,"5T 141:4-11"],[168,[[449.7,72.6,511.9,88.1]],"pa3",206,"Pa596-597"],[168,[[90.1,104.8,152.3,120.3]],"pa3",210,"Pa600-611"],[168,[[421.4,233.6,457.9,249.1]],"pa3",87,"Pa477"],[168,[[464.9,233.6,501.4,249.1]],"pa3",91,"Pa481"],[168,[[138.7,459.0,200.9,474.5]],"pa3",73,"Pa463-465"],[168,[[211.4,137.0,275.6,152.5]],"t3",64,"3T 64:9-18"],[168,[[94.8,330.2,158.9,345.7]],"t4",23,"4T 23:8-13"],[168,[[322.2,491.2,386.4,506.7]],"t4",23,"4T 23:9-10"],[168,[[136.4,587.8,200.5,603.3]],"t4",23,"4T 23:9-23"],[168,[[207.5,587.8,244.8,603.3]],"t4",24,"24:2-5"],[168,[[216.5,684.4,287.6,699.9]],"t4",34,"4T 34:13-24"],[169,[[331.1,104.8,367.6,120.3]],"pa3",88,"Pa478"],[169,[[256.5,104.8,313.6,120.3]],"t4",24,"4T 24:2-5"],[169,[[494.8,298.0,514.6,313.5],[90.1,330.2,153.1,345.7]],"t4",79,"4T 79:24-80:3"],[169,[[471.1,394.6,521.3,410.1],[90.1,426.8,122.8,442.3]],"t4",99,"4T 99:9- 100:7"],[169,[[315.6,459.0,412.4,474.5]],"t4",118,"4T 118:2-119:16"],[169,[[305.1,523.4,401.9,538.9]],"t4",121,"4T 121:1-122:15"],[169,[[156.6,587.8,234.8,603.3]],"t4",130,"4T 130:10-13"],[169,[[228.9,620.0,307.1,635.5]],"t4",136,"4T 136:15-21"],[170,[[163.6,137.0,223.0,152.5]],"t6",110,"6T 110:18"],[170,[[178.0,426.8,249.1,442.3]],"t6",118,"6T 118:2-12"],[171,[[274.0,104.8,310.6,120.3]],"pa3",73,"Pa463"],[171,[[317.6,104.8,354.1,120.3]],"pa3",76,"Pa466"],[171,[[361.1,104.8,416.3,120.3]],"pa3",80,"Pa470-73"],[171,[[403.1,137.0,465.3,152.5]],"pa3",73,"Pa463-465"],[171,[[94.8,620.0,157.0,635.5]],"pa3",64,"Pa454-457"],[171,[[164.0,620.0,226.2,635.5]],"pa5",133,"Pa923-924"],[171,[[270.9,684.4,333.1,699.9]],"pa3",73,"Pa463-465"],[171,[[191.6,201.4,262.7,216.9]],"t7",73,"7T 73:23-24"],[171,[[387.6,233.6,451.7,249.1]],"t7",67,"7T 67:7-12"],[171,[[271.3,298.0,328.4,313.5]],"t7",9,"7T 9:8-20"],[171,[[335.4,298.0,386.7,313.5]],"t7",30,"30:13-14"],[172,[[375.3,106.0,411.8,121.5]],"pa3",73,"Pa463"],[172,[[210.0,202.6,246.5,218.1]],"pa3",75,"Pa465"],[172,[[292.8,591.4,355.0,606.9]],"pa3",73,"Pa463-467"],[172,[[362.0,591.4,398.6,606.9]],"pa3",113,"Pa503"],[172,[[291.2,655.8,327.8,671.3]],"pa3",75,"Pa465"],[173,[[258.2,169.2,294.7,184.7]],"pa3",73,"Pa463"],[173,[[301.7,169.2,338.2,184.7]],"pa3",76,"Pa466"],[173,[[345.2,169.2,407.4,184.7]],"pa3",80,"Pa470-473"],[173,[[391.4,704.5,426.3,720.0]],"pa3",75,"Pa465"],[174,[[336.5,536.4,398.7,551.9]],"pa3",65,"Pa455-456"],[175,[[436.0,380.3,479.5,395.8]],"pa6",146,"Pa1136"],[175,[[365.6,670.1,427.8,685.6]],"pa3",73,"Pa463-465"],[176,[[110.6,362.4,172.8,377.9]],"pa3",73,"Pa463-467"],[176,[[179.8,362.4,216.4,377.9]],"pa3",113,"Pa503"],[176,[[334.5,394.6,371.1,410.1]],"pa3",75,"Pa465"],[176,[[476.4,491.2,513.0,506.7]],"pa3",73,"Pa463"],[176,[[137.4,587.8,174.0,603.3]],"pa3",73,"Pa463"],[176,[[181.0,587.8,217.5,603.3]],"pa3",76,"Pa466"],[176,[[224.5,587.8,286.7,603.3]],"pa3",80,"Pa470-473"],[176,[[174.0,104.8,249.8,120.3]],"t4",23,"4T 23:9-24:5"],[176,[[256.8,104.8,319.8,120.3]],"t4",79,"79:24-80:3"],[176,[[326.8,104.8,385.1,120.3]],"t4",130,"130:10-13"],[177,[[355.5,137.0,417.7,152.5]],"pa3",73,"Pa463-467"],[177,[[425.9,137.0,462.4,152.5]],"pa3",113,"Pa503"],[177,[[152.2,201.4,214.4,216.9]],"pa3",73,"Pa463-465"],[177,[[76.8,265.8,113.3,281.3]],"pa3",75,"Pa465"],[177,[[433.3,201.4,497.5,216.9]],"t4",23,"4T 23:8-13"],[178,[[76.8,104.8,120.3,120.3]],"pa6",146,"Pa1136"],[178,[[329.5,298.0,391.7,313.5]],"pa3",73,"Pa463-465"],[178,[[204.7,330.2,266.9,345.7]],"pa3",73,"Pa463-467"],[178,[[273.9,330.2,310.4,345.7]],"pa3",113,"Pa503"],[178,[[141.7,362.4,178.2,377.9]],"pa3",75,"Pa465"],[178,[[447.3,233.6,504.4,249.1]],"t7",9,"7T 9:8-25"],[178,[[72.1,265.8,123.4,281.3]],"t7",30,"30:13-14"],[178,[[198.9,459.0,256.0,474.5]],"t7",9,"7T 9:8-20"],[178,[[263.0,459.0,314.3,474.5]],"t7",30,"30:13-14"],[178,[[302.3,555.6,361.7,571.1]],"t6",110,"6T 110:18"],[178,[[472.2,684.4,517.6,699.9]],"t4",23,"4T 23:9"],[179,[[72.1,72.6,97.8,88.1]],"t4",23,"24:5"],[179,[[104.8,72.6,167.7,88.1]],"t4",79,"79:24-80:3"],[179,[[174.7,72.6,233.1,88.1]],"t4",130,"130:10-13"],[179,[[380.0,233.6,416.5,249.1]],"pa3",73,"Pa463"],[179,[[423.5,233.6,460.0,249.1]],"pa3",76,"Pa466"],[179,[[467.0,233.6,529.2,249.1]],"pa3",80,"Pa470-473"],[179,[[404.1,104.8,475.3,120.3]],"t6",118,"6T 118:2-12"],[180,[[361.4,166.1,404.9,181.6]],"pa7",52,"Pa1242"],[180,[[411.9,166.1,455.4,181.6]],"pa7",70,"Pa1260"],[180,[[278.9,455.9,315.5,471.4]],"pa4",181,"Pa771"],[180,[[322.5,455.9,359.0,471.4]],"pa4",198,"Pa788"],[180,[[155.3,520.3,191.9,535.8]],"pa3",73,"Pa463"],[180,[[198.9,520.3,235.4,535.8]],"pa3",76,"Pa466"],[180,[[242.4,520.3,304.6,535.8]],"pa3",80,"Pa470-473"],[181,[[443.4,298.0,505.6,313.5]],"pa3",64,"Pa454-457"],[181,[[328.6,394.6,365.2,410.1]],"pa3",66,"Pa456"],[182,[[105.2,683.1,167.4,698.6]],"pa3",73,"Pa463-465"],[182,[[240.8,311.0,312.0,326.5]],"t6",118,"6T 118:2-12"],[183,[[351.6,72.6,413.8,88.1]],"pa3",73,"Pa463-467"],[183,[[420.8,72.6,457.4,88.1]],"pa3",113,"Pa503"],[183,[[114.5,137.0,151.0,152.5]],"pa3",75,"Pa465"],[184,[[218.7,169.2,262.2,184.7]],"pa6",138,"Pa1128"],[184,[[103.6,298.0,174.7,313.5]],"t4",125,"4T 125:2-12"],[184,[[447.3,330.2,511.4,345.7],[72.1,362.4,104.8,377.9]],"t4",129,"4T 129:14- 130:3"],[184,[[361.0,394.6,439.1,410.1]],"t4",101,"4T 101:12-19"],[184,[[127.7,459.0,184.9,474.5]],"t4",70,"4T 70:5-7"],[184,[[254.9,491.2,326.0,506.7]],"t4",89,"4T 89:11-24"],[184,[[333.0,491.2,370.3,506.7]],"t4",92,"92:6-7"],[184,[[378.5,491.2,415.8,506.7]],"t4",93,"93:6-7"],[184,[[422.8,491.2,481.1,506.7]],"t4",108,"108:17-20"],[184,[[510.6,523.4,530.4,538.9],[72.1,555.6,142.1,571.1]],"t7",11,"7T 11:11-13:25"],[184,[[118.4,587.8,170.8,603.3]],"t5",127,"5T 127:5"],[185,[[331.8,169.2,388.9,184.7]],"t4",17,"4T 17:1-6"],[185,[[395.9,169.2,447.2,184.7]],"t4",36,"36:14-25"],[186,[[309.6,201.4,371.8,216.9]],"pa3",73,"Pa463-467"],[186,[[378.8,201.4,415.4,216.9]],"pa3",113,"Pa503"],[187,[[507.1,265.8,526.9,281.3],[72.1,298.0,130.4,313.5]],"t4",130,"4T 130:14-22"],[187,[[160.8,330.2,245.9,345.7]],"t5",134,"5T 134:25-135"],[187,[[76.8,426.8,159.6,442.3]],"t7",28,"7T 28:22-29:2"],[187,[[112.2,459.0,183.3,474.5]],"t5",129,"5T 129:3-14"],[187,[[425.9,491.2,483.1,506.7]],"t6",81,"6T 81:3-8"],[187,[[490.1,491.2,527.4,506.7],[72.1,523.4,104.8,538.9]],"t6",66,"66:18- 68:12"],[187,[[111.8,523.4,163.1,538.9]],"t6",100,"100:4-14"],[189,[[356.0,362.4,399.6,377.9]],"pa7",52,"Pa1242"],[189,[[406.6,362.4,482.8,377.9]],"pa7",69,"Pa1259-1260"],[189,[[377.4,491.2,439.6,506.7]],"pa3",73,"Pa463-465"],[189,[[165.1,620.0,240.9,635.5]],"t4",23,"4T 23:9-24:5"],[189,[[247.9,620.0,310.9,635.5]],"t4",79,"79:24-80:3"],[189,[[317.9,620.0,394.9,635.5]],"t4",121,"121:1-122:15"],[189,[[401.9,620.0,460.2,635.5]],"t4",130,"130:10-13"],[190,[[216.1,233.6,259.6,249.1]],"pa7",52,"Pa1242"],[190,[[266.6,233.6,342.8,249.1]],"pa7",69,"Pa1259-1260"],[190,[[440.8,523.4,503.0,538.9]],"pa3",73,"Pa463-473"],[190,[[297.7,265.8,394.5,281.3]],"t4",121,"4T 121:1-122:15"],[190,[[401.5,265.8,459.8,281.3]],"t4",130,"130:10-13"],[190,[[466.8,265.8,525.2,281.3]],"t4",136,"136:15-21"],[190,[[258.1,394.6,361.9,410.1]],"t4",121,"4T 121:16-122:16"],[191,[[436.5,72.6,480.0,88.1]],"pa7",52,"Pa1242"],[191,[[487.0,72.6,535.2,88.1],[90.1,104.8,118.1,120.3]],"pa7",69,"Pa1259- 1260"],[191,[[442.8,265.8,505.0,281.3]],"pa3",73,"Pa463-465"],[191,[[253.4,491.2,296.9,506.7]],"pa7",70,"Pa1260"],[191,[[487.8,137.0,507.6,152.5],[90.1,169.2,148.4,184.7]],"t4",130,"4T 130:10-13"],[191,[[464.9,169.2,522.1,184.7],[90.1,201.4,129.8,216.9]],"t4",121,"4T 121:1- 122:15"],[191,[[136.8,201.4,195.1,216.9]],"t4",136,"136:15-21"],[191,[[245.6,426.8,316.8,442.3]],"t6",118,"6T 118:2-12"],[192,[[228.5,72.6,304.7,88.1]],"pa7",66,"Pa1256-1257"],[192,[[309.3,137.0,345.9,152.5]],"pa3",73,"Pa463"],[192,[[372.2,169.2,434.5,184.7]],"pa3",65,"Pa455-456"],[192,[[322.2,426.8,365.7,442.3]],"pa7",53,"Pa1243"],[192,[[131.7,491.2,193.9,506.7]],"pa3",210,"Pa600-611"],[192,[[181.9,555.6,244.1,571.1]],"pa3",210,"Pa600-611"],[192,[[211.4,491.2,268.5,506.7]],"t4",17,"4T 17:1-6"],[192,[[275.5,491.2,326.9,506.7]],"t4",36,"36:14-25"],[192,[[261.5,555.6,351.4,571.1]],"t5",141,"5T 141:4-145:6"],[192,[[260.4,587.8,338.5,603.3]],"t5",116,"5T 116:11-17"],[193,[[445.0,137.0,481.6,152.5]],"pa3",210,"Pa600"],[193,[[90.1,169.2,126.6,184.7]],"pa4",21,"Pa611"],[193,[[151.1,137.0,233.9,152.5]],"t7",28,"7T 28:22-29:2"],[193,[[250.2,137.0,340.1,152.5]],"t5",54,"5T 54:22-59:19"],[193,[[356.4,137.0,427.5,152.5]],"t5",67,"5T 67:10-22"],[194,[[152.2,394.6,214.4,410.1]],"pa3",73,"Pa463-465"],[194,[[489.3,330.2,539.5,345.7],[72.1,362.4,86.1,377.9]],"t4",23,"4T 23:8- 13"],[196,[[76.8,233.6,139.0,249.1]],"pa3",73,"Pa463-465"],[196,[[268.4,620.0,304.9,635.5]],"pa3",73,"Pa463"],[196,[[311.9,620.0,348.4,635.5]],"pa3",76,"Pa466"],[196,[[355.4,620.0,417.6,635.5]],"pa3",80,"Pa470-473"],[196,[[513.4,169.2,533.2,184.7],[72.1,201.4,116.4,216.9]],"t4",23,"4T 23:8-13"],[198,[[437.4,147.0,472.4,162.5]],"pa3",73,"Pa463"],[198,[[490.3,147.0,525.2,162.5]],"pa3",75,"Pa465"],[202,[[436.8,530.2,499.0,545.7]],"pa3",206,"Pa596-597"],[202,[[72.1,562.4,134.3,577.9]],"pa4",37,"Pa627-630"],[202,[[333.3,594.6,385.8,610.1]],"t5",123,"5T 123:8"],[202,[[392.8,594.6,432.5,610.1]],"t5",134,"134:13"],[202,[[439.5,594.6,523.4,610.1]],"t5",140,"140:18-141:11"],[202,[[72.1,626.8,142.1,642.3]],"t5",144,"144:2-145:6"],[203,[[357.2,265.8,419.4,281.3]],"pa3",73,"Pa463-467"],[203,[[445.0,362.4,507.2,377.9]],"pa3",73,"Pa463-467"],[203,[[90.1,394.6,126.6,410.1]],"pa3",113,"Pa503"],[203,[[94.8,587.8,131.3,603.3]],"pa3",75,"Pa465"],[204,[[443.0,265.8,505.2,281.3]],"pa3",210,"Pa600-602"],[204,[[486.5,426.8,523.0,442.3]],"pa3",180,"Pa570"],[204,[[72.1,459.0,108.6,474.5]],"pa3",202,"Pa592"],[204,[[310.0,265.8,367.2,281.3]],"t4",17,"4T 17:1-6"],[204,[[374.2,265.8,425.5,281.3]],"t4",36,"36:14-25"],[204,[[404.9,426.8,469.0,442.3]],"t3",64,"3T 64:9-18"],[205,[[123.2,343.2,185.4,358.7]],"pa3",73,"Pa463-465"],[205,[[94.8,536.4,131.3,551.9]],"pa3",90,"Pa480"],[205,[[139.5,536.4,176.0,551.9]],"pa3",99,"Pa489"],[205,[[183.4,536.4,220.0,551.9]],"pa3",109,"Pa499"],[205,[[402.3,665.2,464.5,680.7]],"pa3",73,"Pa463-467"],[205,[[471.5,665.2,508.0,680.7]],"pa3",113,"Pa503"],[205,[[503.7,278.8,523.5,294.3],[90.1,311.0,134.4,326.5]],"t4",23,"4T 23:8-13"],[205,[[433.0,504.2,485.5,519.7]],"t4",97,"4T 97:12"],[205,[[334.6,600.8,398.8,616.3]],"t4",96,"4T 96:3-13"],[206,[[366.5,459.0,428.7,474.5]],"pa3",73,"Pa463-465"],[206,[[368.1,587.8,430.3,603.3]],"pa3",73,"Pa463-465"],[206,[[437.3,587.8,473.8,603.3]],"pa3",76,"Pa466"],[206,[[480.8,587.8,517.3,603.3]],"pa3",83,"Pa473"],[206,[[90.1,620.0,152.3,635.5]],"pa3",84,"Pa474-479"],[206,[[159.3,620.0,221.5,635.5]],"pa3",90,"Pa480-481"],[206,[[228.5,620.0,265.0,635.5]],"pa3",99,"Pa489"],[206,[[272.0,620.0,308.6,635.5]],"pa3",108,"Pa498"],[206,[[315.6,620.0,352.1,635.5]],"pa3",114,"Pa504"],[206,[[359.1,620.0,421.3,635.5]],"pa3",124,"Pa514-515"],[206,[[428.3,620.0,490.5,635.5]],"pa3",188,"Pa578-592"],[206,[[497.5,620.0,538.7,635.5],[90.1,652.2,111.1,667.7]],"pa4",37,"Pa627- 628"],[206,[[118.1,652.2,180.3,667.7]],"pa4",39,"Pa629-631"],[206,[[455.9,298.0,508.4,313.5]],"t7",36,"7T 36:17"],[206,[[321.4,362.4,392.6,377.9]],"t7",36,"7T 36:18-22"],[206,[[399.6,362.4,450.9,377.9]],"t7",76,"76:16-23"],[207,[[260.8,201.4,297.3,216.9]],"pa3",192,"Pa582"],[207,[[393.4,233.6,469.6,249.1]],"pa6",44,"Pa1034-1036"],[207,[[94.8,362.4,131.3,377.9]],"pa3",192,"Pa582"],[207,[[461.8,426.8,510.0,442.3],[90.1,459.0,118.1,474.5]],"pa6",44,"Pa1034- 1036"],[207,[[345.1,169.2,423.3,184.7]],"t5",125,"5T 125:18-19"],[207,[[392.2,298.0,463.3,313.5]],"t5",125,"5T 125:4-17"],[207,[[231.6,330.2,328.4,345.7]],"t5",123,"5T 123:18-125:3"],[207,[[331.6,362.4,409.7,377.9]],"t5",127,"5T 127:10-17"],[207,[[416.7,362.4,500.7,377.9]],"t5",131,"131:13-133:12"],[209,[[428.7,201.4,472.3,216.9]],"pa7",66,"Pa1256"],[209,[[477.0,233.6,520.5,249.1]],"pa7",52,"Pa1242"],[209,[[90.1,265.8,133.6,281.3]],"pa7",69,"Pa1259"],[209,[[94.8,330.2,138.3,345.7]],"pa7",52,"Pa1242"],[209,[[282.2,362.4,325.7,377.9]],"pa7",53,"Pa1243"],[209,[[247.1,555.6,309.3,571.1]],"pa3",73,"Pa463-465"],[209,[[212.1,587.8,248.6,603.3]],"pa3",73,"Pa463"],[209,[[265.0,587.8,301.5,603.3]],"pa3",76,"Pa466"],[209,[[317.8,587.8,380.0,603.3]],"pa3",80,"Pa470-473"],[210,[[447.2,324.0,509.5,339.5]],"pa3",64,"Pa454-457"],[210,[[76.8,356.2,139.0,371.7]],"pa5",133,"Pa923-924"],[210,[[281.2,485.0,343.5,500.5]],"pa3",64,"Pa454-457"],[211,[[76.8,265.8,113.3,281.3]],"pa3",66,"Pa456"],[212,[[366.1,198.3,402.6,213.8]],"pa3",73,"Pa463"],[212,[[139.4,262.7,175.9,278.2]],"pa3",73,"Pa463"],[215,[[160.1,265.8,222.3,281.3]],"pa3",73,"Pa463-467"],[215,[[463.4,265.8,525.6,281.3]],"pa3",73,"Pa463-467"],[215,[[94.8,298.0,131.3,313.5]],"pa3",113,"Pa503"],[215,[[135.6,330.2,172.1,345.7]],"pa3",75,"Pa465"],[215,[[207.9,652.2,270.1,667.7]],"pa3",73,"Pa463-465"],[215,[[218.8,555.6,282.9,571.1]],"t4",23,"4T 23:8-13"],[216,[[239.0,233.6,301.2,249.1]],"pa3",73,"Pa463-465"],[216,[[467.3,233.6,529.5,249.1]],"pa3",73,"Pa463-467"],[216,[[94.8,265.8,131.3,281.3]],"pa3",113,"Pa503"],[216,[[407.4,265.8,443.9,281.3]],"pa3",75,"Pa465"],[216,[[258.8,169.2,330.0,184.7]],"t6",118,"6T 118:2-12"],[216,[[132.5,426.8,203.6,442.3]],"t7",41,"7T 41:25-42"],[217,[[258.8,169.2,321.0,184.7]],"pa3",73,"Pa463-467"],[217,[[206.7,201.4,268.9,216.9]],"pa3",73,"Pa463-467"],[217,[[285.2,201.4,321.8,216.9]],"pa3",113,"Pa503"],[217,[[190.4,233.6,226.9,249.1]],"pa3",75,"Pa465"],[218,[[76.8,169.2,113.3,184.7]],"pa2",83,"Pa273"],[220,[[203.2,278.8,239.8,294.3]],"pa3",87,"Pa477"],[220,[[344.7,343.2,381.3,358.7]],"pa3",113,"Pa503"],[220,[[388.3,343.2,424.8,358.7]],"pa4",41,"Pa631"],[220,[[460.9,407.6,497.5,423.1]],"pa3",84,"Pa474"],[220,[[90.1,439.8,126.6,455.3]],"pa3",200,"Pa590"],[220,[[133.6,439.8,170.2,455.3]],"pa3",202,"Pa592"],[220,[[414.7,214.4,504.5,229.9]],"t6",31,"6T 31:16-32:21"],[220,[[520.8,214.4,537.2,229.9],[90.1,246.6,139.1,262.1]],"t7",4,"7T 4:21-5:6"],[220,[[511.9,246.6,531.7,262.1],[90.1,278.8,127.4,294.3]],"t4",17,"4T 17:1-6"],[220,[[134.4,278.8,185.7,294.3]],"t4",36,"36:14-25"],[220,[[171.0,343.2,235.1,358.7]],"t7",16,"7T 16:2-16"],[220,[[251.4,343.2,327.2,358.7]],"t6",47,"6T 47:1-51:7"],[220,[[204.4,407.6,268.5,423.1]],"t7",16,"7T 16:2-16"],[220,[[284.8,407.6,356.0,423.1]],"t3",152,"3T 152:3-24"],[220,[[372.3,407.6,443.5,423.1]],"t4",27,"4T 27:22-25"],[220,[[272.4,472.0,317.9,487.5]],"t7",53,"7T 53:2"],[220,[[324.9,472.0,357.6,487.5]],"t7",53,"53:15"],[220,[[344.0,568.6,403.4,584.1]],"t5",126,"5T 126:10"],[220,[[410.4,568.6,443.1,584.1]],"t5",127,"127:5"],[220,[[480.5,600.8,537.6,616.3],[90.1,633.0,115.8,648.5]],"t7",11,"7T 11:11- 12:7"],[220,[[94.8,665.2,165.9,680.7]],"t4",89,"4T 89:11-24"],[220,[[172.9,665.2,210.2,680.7]],"t4",92,"92:6-7"],[220,[[217.2,665.2,254.6,680.7]],"t4",93,"93:6-7"],[220,[[270.9,665.2,342.0,680.7]],"t7",29,"7T 29:15-20"],[220,[[389.1,697.4,485.9,712.9]],"t4",124,"4T 124:19-125:5"],[221,[[371.2,169.2,407.7,184.7]],"pa3",100,"Pa490"],[221,[[414.7,169.2,451.3,184.7]],"pa5",127,"Pa917"],[221,[[477.3,426.8,518.5,442.3],[90.1,459.0,111.1,474.5]],"pa3",73,"Pa463- 467"],[221,[[118.1,459.0,154.6,474.5]],"pa3",113,"Pa503"],[221,[[373.4,652.2,409.9,667.7]],"pa3",180,"Pa570"],[221,[[416.9,652.2,453.5,667.7]],"pa3",202,"Pa592"],[221,[[321.5,72.6,418.3,88.1]],"t4",129,"4T 129:22-130:3"],[221,[[338.1,104.8,420.9,120.3]],"t7",14,"7T 14:18-15:2"],[221,[[502.2,137.0,522.0,152.5],[90.1,169.2,127.4,184.7]],"t4",70,"4T 70:5-7"],[221,[[134.4,169.2,204.4,184.7]],"t4",72,"72:18-73:24"],[221,[[211.4,169.2,269.7,184.7]],"t4",101,"101:12-19"],[221,[[276.7,169.2,353.7,184.7]],"t4",107,"107:14-108:8"],[221,[[190.0,265.8,268.2,281.3]],"t6",119,"6T 119:20-22"],[221,[[492.9,265.8,512.7,281.3],[90.1,298.0,167.1,313.5]],"t6",117,"6T 117:15-118:1"],[221,[[183.4,298.0,252.2,313.5]],"t7",6,"7T 6:1-12:7"],[221,[[291.8,652.2,355.9,667.7]],"t3",64,"3T 64:9-18"],[224,[[244.7,533.3,306.9,548.8]],"pa3",73,"Pa463-467"],[224,[[76.8,565.5,139.0,581.0]],"pa3",73,"Pa463-467"],[224,[[146.0,565.5,182.5,581.0]],"pa3",113,"Pa503"],[224,[[124.6,597.7,161.1,613.2]],"pa3",75,"Pa465"],[224,[[427.9,340.1,492.0,355.6]],"t5",172,"5T 172:7-8"],[224,[[508.3,340.1,528.2,355.6],[72.1,372.3,102.4,387.8]],"t6",8,"6T 8:5-9"],[224,[[109.4,372.3,160.7,387.8]],"t6",42,"42:19-22"],[224,[[177.1,372.3,234.2,387.8]],"t4",17,"4T 17:1-6"],[224,[[241.2,372.3,292.5,387.8]],"t4",36,"36:14-25"],[227,[[157.2,201.4,200.8,216.9]],"pa6",146,"Pa1136"],[227,[[374.5,330.2,450.8,345.7]],"pa6",136,"Pa1126-1138"],[234,[[255.6,330.2,292.1,345.7]],"pa2",57,"Pa247"],[234,[[158.0,362.4,220.2,377.9]],"pa2",81,"Pa271-272"],[234,[[267.7,298.0,305.8,313.5]],"ra1",113,"Ra113"],[235,[[76.8,201.4,113.3,216.9]],"pa2",57,"Pa247"],[235,[[399.8,201.4,462.0,216.9]],"pa2",81,"Pa271-272"],[235,[[444.5,394.6,481.1,410.1]],"pa2",57,"Pa247"],[235,[[347.0,426.8,409.2,442.3]],"pa2",81,"Pa271-272"],[235,[[295.3,169.2,333.4,184.7]],"ra1",113,"Ra113"],[236,[[147.9,233.6,210.1,249.1]],"pa3",64,"Pa454-457"],[236,[[217.1,233.6,279.3,249.1]],"pa5",133,"Pa923-924"],[236,[[417.7,523.4,454.2,538.9]],"pa2",57,"Pa247"],[237,[[503.6,298.0,523.4,313.5],[72.1,330.2,123.4,345.7]],"t6",118,"6T 118:2-12"],[87,[[203.5,324.0,219.8,339.5]],"t1",1,"1T"],[89,[[315.8,394.6,332.1,410.1]],"t1",1,"1T"],[131,[[292.1,704.5,314.7,720.0]],"t11",1,"11T"],[131,[[321.7,704.5,344.2,720.0]],"t12",1,"12T"],[179,[[496.7,523.4,513.0,538.9]],"t3",1,"3T"],[179,[[193.0,587.8,209.3,603.3]],"t4",1,"4T"],[179,[[360.9,587.8,377.2,603.3]],"t7",1,"7T"],[198,[[225.1,163.1,301.7,178.6]],"t4",23,"4T 23-8 to 13"],[200,[[266.1,137.0,344.3,152.5]],"t4",23,"4T 23-8 to 13"],[12,[[297.7,269.5,352.5,285.0]],"ex",3,"Exhibit A"],[12,[[369.6,324.8,423.6,340.3]],"ex",162,"Exhibit B"],[12,[[257.7,380.1,311.7,395.6]],"ex",180,"Exhibit C"],[12,[[148.9,451.5,203.7,467.0]],"ex",188,"Exhibit D"],[12,[[148.9,539.0,202.1,554.5]],"ex",198,"Exhibit E"],[24,[[488.8,181.1,540.1,196.6]],"ex",3,"Exh. A-1"],[24,[[489.5,241.4,540.1,256.9]],"ex",162,"Exh. B-1"],[24,[[489.5,285.6,540.1,301.1]],"ex",180,"Exh. C-1"],[24,[[488.8,345.9,540.1,361.4]],"ex",188,"Exh. D-1"],[24,[[490.4,406.2,540.1,421.7]],"ex",198,"Exh. E-1"],[67,[[289.8,330.2,508.4,345.7]],"ex",48,"Exhibit A, NISTIR 8503, pp. 128-129"],[67,[[102.6,575.7,157.4,591.2]],"ex",3,"Exhibit A"],[67,[[72.1,688.4,126.1,703.9]],"ex",162,"Exhibit B"],[68,[[110.6,72.6,295.7,88.1]],"ex",74,"Exhibit A, NISTIR 8503, p. 154"],[110,[[90.1,169.2,320.7,184.7]],"ex",92,"Exhibit A, NISTIR 8503 Report, p. 172"],[110,[[462.5,201.4,515.8,216.9]],"ex",198,"Exhibit E"],[110,[[249.1,265.8,304.7,281.3]],"ex",198,"Exhibit E"],[110,[[106.7,350.3,161.4,365.8]],"ex",3,"Exhibit A"],[110,[[148.3,495.2,202.3,510.7]],"ex",162,"Exhibit B"],[111,[[203.2,298.0,388.4,313.5]],"ex",92,"Exhibit A, NISTIR 8503, p. 172"],[111,[[194.6,362.4,413.2,377.9]],"ex",48,"Exhibit A, NISTIR 8503, pp. 128-129"],[111,[[199.0,394.6,252.2,410.1]],"ex",198,"Exhibit E"],[111,[[307.5,523.4,363.0,538.9]],"ex",198,"Exhibit E"],[112,[[278.6,137.0,497.2,152.5]],"ex",35,"Exhibit A, NISTIR 8503, pp. 115-116"],[113,[[349.9,525.8,495.8,541.3],[108.1,558.0,192.8,573.5]],"ex",35,"Exhibit A, NISTIR 8503 Report, p. 115"],[113,[[473.1,428.0,528.7,443.5]],"ex",162,"Exhibit B"],[113,[[258.5,558.0,314.1,573.5]],"ex",162,"Exhibit B"],[113,[[465.0,655.8,520.6,671.3]],"ex",180,"Exhibit C"],[113,[[134.1,688.0,190.5,703.5]],"ex",188,"Exhibit D"],[114,[[171.9,170.4,402.5,185.9]],"ex",35,"Exhibit A, NISTIR 8503 Report, p. 115"],[114,[[292.5,429.2,353.5,444.7]],"ex",3,"Exhibits A"],[114,[[360.5,429.2,369.8,444.7]],"ex",162,"B"],[114,[[376.8,429.2,386.2,444.7]],"ex",180,"C"],[114,[[393.2,429.2,403.3,444.7]],"ex",188,"D"],[114,[[435.6,429.2,444.9,444.7]],"ex",198,"E"],[114,[[468.2,170.4,523.8,185.9]],"ex",180,"Exhibit C"],[114,[[237.1,332.6,293.5,348.1]],"ex",188,"Exhibit D"],[154,[[214.5,459.0,433.1,474.5]],"ex",48,"Exhibit A, NISTIR 8503, pp. 128-129"],[185,[[443.4,330.2,506.0,345.7],[72.1,362.4,228.0,377.9]],"ex",48,"Exhibit A, NISTIR 8503, pp. 128-129"],[185,[[106.7,575.7,161.4,591.2]],"ex",3,"Exhibit A"],[185,[[187.2,688.4,241.2,703.9]],"ex",162,"Exhibit B"],[186,[[344.6,104.8,529.8,120.3]],"ex",74,"Exhibit A, NISTIR 8503, p. 154"],[187,[[254.1,72.6,315.1,88.1]],"ex",162,"Exhibits B"],[187,[[322.1,72.6,331.4,88.1]],"ex",180,"C"],[187,[[338.4,72.6,348.5,88.1]],"ex",188,"D"],[187,[[377.3,72.6,386.6,88.1]],"ex",198,"E"],[187,[[76.8,72.6,133.2,88.1]],"ex",3,"Exhibit A"],[218,[[443.0,581.6,505.6,597.1],[72.1,613.8,228.0,629.3]],"ex",92,"Exhibit A, NISTIR 8503, pp. 172-182"],[218,[[354.0,452.8,415.0,468.3]],"ex",3,"Exhibits A"],[218,[[468.7,452.8,478.0,468.3]],"ex",198,"E"],[219,[[76.8,169.2,295.3,184.7]],"ex",48,"Exhibit A, NISTIR 8503, pp. 128-129"],[219,[[436.0,265.8,498.6,281.3],[72.1,298.0,228.0,313.5]],"ex",35,"Exhibit A, NISTIR 8503, pp. 115-116"],[219,[[86.5,394.6,147.5,410.1]],"ex",3,"Exhibits A"],[219,[[201.2,394.6,210.5,410.1]],"ex",198,"E"],[236,[[243.6,362.4,304.6,377.9]],"ex",3,"Exhibits A"],[236,[[358.2,362.4,367.6,377.9]],"ex",198,"E"],[11,[[72.1,415.1,405.7,430.6],[108.1,431.2,140.8,446.7]],"pa2",45,"State v. Rivadeneira, No. A-1033-09T4 (App. Div. Aug. 3, 2010)"],[11,[[72.1,477.4,443.4,492.9]],"pa2",56,"State v. Rivadeneira, No. A-5573-17T1 (App. Div. May 19, 2020)"],[11,[[72.1,454.3,436.4,469.8]],"pa3",68,"State v. Rivadeneira, No. A-3348-11T3 (App. Div. May 4, 2016)"],[50,[[477.0,555.6,521.7,571.1],[72.1,587.8,393.6,603.3]],"pa2",45,"State v. Rivadeneira, No. A-1033-09T4 (App. Div. Aug. 3, 2010)"],[123,[[72.1,652.2,404.1,667.7]],"pa3",64,"Rivadeneira v. Gramp, No. 21-1455 (D.N.J. Feb. 23, 2022)"],[115,[[202.1,298.0,253.4,313.5]],"t4",36,"36:14-25"],[216,[[222.3,426.8,254.9,442.3]],"t7",45,"45:16"],[216,[[261.9,426.8,294.6,442.3]],"t7",46,"46:14"]],"jumps":[[1,[72.1,106.7,540.1,122.2],9,"toc"],[1,[72.1,129.8,540.1,145.3],14,"toc"],[1,[72.1,152.9,540.1,168.4],24,"toc"],[1,[72.1,176.0,540.1,191.5],25,"toc"],[1,[72.1,199.1,540.1,214.6],30,"toc"],[1,[72.1,222.2,540.1,237.7],32,"toc"],[1,[72.1,245.3,540.1,357.4],32,"toc"],[1,[108.1,365.0,540.1,380.5],32,"toc"],[1,[108.1,388.1,540.1,403.6],36,"toc"],[1,[133.3,411.2,540.1,442.8],37,"toc"],[1,[133.3,450.4,540.1,465.9],40,"toc"],[1,[158.5,473.5,540.1,505.1],41,"toc"],[1,[158.5,512.7,540.1,560.4],41,"toc"],[1,[158.5,568.0,540.1,583.5],42,"toc"],[1,[158.5,591.1,540.1,606.6],42,"toc"],[1,[158.5,614.2,540.1,629.7],44,"toc"],[1,[133.3,637.3,540.1,668.9],45,"toc"],[1,[108.1,676.5,540.1,692.0],47,"toc"],[2,[133.3,72.6,540.1,120.3],48,"toc"],[2,[133.3,127.9,540.1,175.6],54,"toc"],[2,[133.3,183.2,540.1,214.8],64,"toc"],[2,[133.3,222.4,540.1,270.1],66,"toc"],[2,[133.3,277.7,540.1,325.4],68,"toc"],[2,[133.3,333.0,540.1,364.6],70,"toc"],[2,[158.5,372.2,540.1,387.7],71,"toc"],[2,[158.5,395.3,540.1,426.9],71,"toc"],[2,[183.7,434.5,540.1,466.1],72,"toc"],[2,[183.7,473.7,540.1,505.3],74,"toc"],[2,[133.3,512.9,540.1,560.6],75,"toc"],[2,[108.1,568.2,540.1,599.8],76,"toc"],[2,[133.3,607.4,540.1,622.9],77,"toc"],[2,[133.3,630.5,540.1,646.0],79,"toc"],[2,[133.3,653.6,540.1,669.1],81,"toc"],[2,[133.3,676.7,540.1,692.2],83,"toc"],[3,[133.3,72.6,540.1,120.3],86,"toc"],[3,[158.5,127.9,540.1,159.5],87,"toc"],[3,[158.5,167.1,540.1,198.7],91,"toc"],[3,[183.7,206.3,540.1,237.9],93,"toc"],[3,[183.7,245.5,540.1,293.2],94,"toc"],[3,[158.5,300.8,540.1,332.4],98,"toc"],[3,[133.3,340.0,540.1,371.6],100,"toc"],[3,[108.1,379.2,540.1,410.8],100,"toc"],[3,[133.3,418.4,540.1,450.0],101,"toc"],[3,[133.3,457.6,540.1,473.1],104,"toc"],[3,[133.3,480.7,540.1,528.4],107,"toc"],[3,[158.5,536.0,540.1,567.6],108,"toc"],[3,[158.5,575.2,540.1,622.9],109,"toc"],[3,[183.7,630.5,540.1,662.1],109,"toc"],[3,[183.7,669.7,540.1,701.3],114,"toc"],[4,[158.5,72.6,540.1,104.2],117,"toc"],[4,[158.5,111.8,540.1,127.3],120,"toc"],[4,[108.1,134.9,540.1,166.5],122,"toc"],[4,[133.3,174.1,540.1,205.7],127,"toc"],[4,[158.5,213.3,540.1,277.1],128,"toc"],[4,[158.5,284.7,540.1,332.4],129,"toc"],[4,[133.3,340.0,540.1,387.7],130,"toc"],[4,[133.3,395.3,540.1,426.9],131,"toc"],[4,[133.3,434.5,540.1,482.2],131,"toc"],[4,[133.3,489.8,540.1,537.5],132,"toc"],[4,[108.1,545.1,540.1,592.8],134,"toc"],[4,[72.1,600.4,540.1,648.1],137,"toc"],[4,[108.1,655.7,540.1,671.2],137,"toc"],[4,[108.1,678.8,540.1,694.3],138,"toc"],[5,[133.3,72.6,540.1,104.2],138,"toc"],[5,[158.5,111.8,540.1,127.3],138,"toc"],[5,[158.5,134.9,540.1,150.4],140,"toc"],[5,[133.3,158.0,540.1,189.6],141,"toc"],[5,[158.5,197.2,540.1,212.7],141,"toc"],[5,[158.5,220.3,540.1,235.8],143,"toc"],[5,[133.3,243.4,540.1,258.9],144,"toc"],[5,[158.5,266.5,540.1,282.0],144,"toc"],[5,[158.5,289.6,540.1,305.1],145,"toc"],[5,[133.3,312.7,540.1,344.3],146,"toc"],[5,[158.5,351.9,540.1,367.4],146,"toc"],[5,[158.5,375.0,540.1,390.5],147,"toc"],[5,[133.3,398.1,540.1,429.7],148,"toc"],[5,[158.5,437.3,540.1,452.8],148,"toc"],[5,[158.5,460.4,540.1,475.9],151,"toc"],[5,[133.3,483.5,540.1,547.3],156,"toc"],[6,[72.1,72.6,540.1,265.2],159,"toc"],[6,[108.1,272.8,540.1,288.3],159,"toc"],[6,[108.1,295.9,540.1,311.4],164,"toc"],[6,[133.3,319.0,540.1,334.5],164,"toc"],[6,[133.3,342.1,540.1,373.7],167,"toc"],[6,[108.1,381.3,540.1,412.9],174,"toc"],[6,[133.3,420.5,540.1,436.0],175,"toc"],[6,[133.3,443.6,540.1,475.2],177,"toc"],[6,[133.3,482.8,540.1,498.3],180,"toc"],[6,[133.3,505.9,540.1,537.5],182,"toc"],[6,[133.3,545.1,540.1,560.6],182,"toc"],[6,[133.3,568.2,540.1,615.9],188,"toc"],[6,[133.3,623.5,540.1,655.1],193,"toc"],[6,[108.1,662.7,540.1,710.4],195,"toc"],[7,[133.3,72.6,540.1,104.2],195,"toc"],[7,[133.3,111.8,540.1,143.4],199,"toc"],[7,[133.3,151.0,540.1,182.6],200,"toc"],[7,[108.1,190.2,540.1,221.8],201,"toc"],[7,[133.3,229.4,540.1,261.0],202,"toc"],[7,[158.5,268.6,540.1,300.2],202,"toc"],[7,[158.5,307.8,540.1,339.4],205,"toc"],[7,[158.5,347.0,540.1,362.5],208,"toc"],[7,[133.3,370.1,540.1,401.7],208,"toc"],[7,[158.5,409.3,540.1,440.9],210,"toc"],[7,[158.5,448.5,540.1,480.1],212,"toc"],[7,[158.5,487.7,540.1,503.2],212,"toc"],[7,[133.3,510.8,540.1,558.5],213,"toc"],[7,[158.5,566.1,540.1,581.6],214,"toc"],[7,[158.5,589.2,540.1,620.8],214,"toc"],[7,[158.5,628.4,540.1,676.1],217,"toc"],[7,[183.7,683.7,540.1,715.3],218,"toc"],[8,[183.7,72.6,540.1,104.2],220,"toc"],[8,[183.7,111.8,540.1,143.4],222,"toc"],[8,[158.5,151.0,540.1,182.6],223,"toc"],[8,[158.5,190.2,540.1,237.9],224,"toc"],[8,[108.1,245.5,540.1,277.1],226,"toc"],[8,[108.1,284.7,540.1,332.4],228,"toc"],[8,[72.1,340.0,540.1,419.9],233,"toc"],[9,[526.1,132.8,540.1,148.3],123,"toa"],[9,[519.1,179.0,540.1,194.5],236,"toa"],[9,[498.1,225.2,512.1,240.7],47,"toa"],[9,[519.1,225.2,540.1,240.7],174,"toa"],[9,[526.1,248.3,540.1,263.8],99,"toa"],[9,[526.1,271.4,540.1,286.9],99,"toa"],[9,[519.1,294.5,540.1,310.0],126,"toa"],[9,[477.1,317.6,491.1,333.1],55,"toa"],[9,[498.1,317.6,512.1,333.1],63,"toa"],[9,[519.1,317.6,540.1,333.1],216,"toa"],[9,[519.1,340.7,540.1,356.2],216,"toa"],[9,[393.1,363.8,407.1,379.3],65,"toa"],[9,[414.1,363.8,428.1,379.3],100,"toa"],[9,[435.1,363.8,456.1,379.3],136,"toa"],[9,[463.1,363.8,484.1,379.3],149,"toa"],[9,[491.1,363.8,512.1,379.3],201,"toa"],[9,[519.1,363.8,540.1,379.3],231,"toa"],[9,[519.1,386.9,540.1,402.4],237,"toa"],[9,[519.1,410.0,540.1,425.5],227,"toa"],[9,[519.1,433.1,540.1,448.6],149,"toa"],[9,[526.1,479.3,540.1,494.8],77,"toa"],[9,[491.1,525.5,512.1,541.0],144,"toa"],[9,[519.1,525.5,540.1,541.0],157,"toa"],[9,[477.1,548.6,491.1,564.1],47,"toa"],[9,[498.1,548.6,512.1,564.1],48,"toa"],[9,[519.1,548.6,540.1,564.1],174,"toa"],[9,[526.1,571.7,540.1,587.2],47,"toa"],[9,[498.1,594.8,512.1,610.3],80,"toa"],[9,[519.1,594.8,540.1,610.3],216,"toa"],[9,[519.1,617.9,540.1,633.4],126,"toa"],[9,[505.1,641.0,519.1,656.5],122,"toa"],[9,[526.1,641.0,540.1,656.5],123,"toa"],[9,[484.1,664.1,498.1,679.6],47,"toa"],[9,[505.1,664.1,519.1,679.6],77,"toa"],[9,[526.1,664.1,540.1,679.6],82,"toa"],[9,[477.1,687.2,484.1,702.7],27,"toa"],[9,[491.1,687.2,512.1,702.7],181,"toa"],[9,[519.1,687.2,540.1,702.7],210,"toa"],[10,[491.1,72.6,512.1,88.1],140,"toa"],[10,[519.1,72.6,540.1,88.1],142,"toa"],[10,[519.1,95.7,540.1,111.2],233,"toa"],[10,[519.1,165.0,540.1,180.5],227,"toa"],[10,[526.1,188.1,540.1,203.6],123,"toa"],[10,[505.1,211.2,519.1,226.7],82,"toa"],[10,[526.1,211.2,540.1,226.7],107,"toa"],[10,[484.1,234.3,498.1,249.8],47,"toa"],[10,[505.1,234.3,519.1,249.8],77,"toa"],[10,[526.1,234.3,540.1,249.8],82,"toa"],[10,[526.1,257.4,540.1,272.9],82,"toa"],[10,[463.1,280.5,484.1,296.0],126,"toa"],[10,[491.1,280.5,512.1,296.0],233,"toa"],[10,[519.1,280.5,540.1,296.0],236,"toa"],[10,[526.1,303.6,540.1,319.1],86,"toa"],[10,[526.1,326.7,540.1,342.2],47,"toa"],[10,[526.1,349.8,540.1,365.3],123,"toa"],[10,[526.1,406.0,540.1,421.5],78,"toa"],[10,[526.1,429.1,540.1,444.6],78,"toa"],[10,[526.1,468.3,540.1,483.8],96,"toa"],[10,[407.1,507.5,421.1,523.0],56,"toa"],[10,[428.1,507.5,442.1,523.0],57,"toa"],[10,[449.1,507.5,463.1,523.0],101,"toa"],[10,[470.1,507.5,484.1,523.0],118,"toa"],[10,[491.1,507.5,512.1,523.0],192,"toa"],[10,[519.1,507.5,540.1,523.0],202,"toa"],[10,[519.1,569.8,540.1,585.3],149,"toa"],[10,[519.1,592.9,540.1,608.4],151,"toa"],[10,[526.1,616.0,540.1,631.5],49,"toa"],[10,[526.1,639.1,540.1,654.6],81,"toa"],[10,[526.1,662.2,540.1,677.7],93,"toa"],[11,[505.1,98.7,519.1,114.2],119,"toa"],[11,[526.1,98.7,540.1,114.2],120,"toa"],[11,[484.1,121.8,498.1,137.3],88,"toa"],[11,[505.1,121.8,519.1,137.3],89,"toa"],[11,[526.1,121.8,540.1,137.3],90,"toa"],[11,[505.1,144.9,519.1,160.4],92,"toa"],[11,[526.1,144.9,540.1,160.4],95,"toa"],[11,[463.1,168.0,477.1,183.5],94,"toa"],[11,[484.1,168.0,498.1,183.5],96,"toa"],[11,[505.1,168.0,519.1,183.5],99,"toa"],[11,[526.1,168.0,540.1,183.5],119,"toa"],[11,[526.1,207.2,540.1,222.7],119,"toa"],[11,[421.1,230.3,435.1,245.8],92,"toa"],[11,[442.1,230.3,456.1,245.8],94,"toa"],[11,[463.1,230.3,477.1,245.8],95,"toa"],[11,[484.1,230.3,498.1,245.8],96,"toa"],[11,[505.1,230.3,519.1,245.8],98,"toa"],[11,[526.1,230.3,540.1,245.8],108,"toa"],[11,[505.1,253.4,519.1,268.9],93,"toa"],[11,[526.1,253.4,540.1,268.9],94,"toa"],[11,[505.1,276.5,519.1,292.0],53,"toa"],[11,[526.1,276.5,540.1,292.0],80,"toa"],[11,[526.1,299.6,540.1,315.1],52,"toa"],[11,[526.1,322.7,540.1,338.2],93,"toa"],[11,[505.1,345.8,519.1,361.3],52,"toa"],[11,[526.1,345.8,540.1,361.3],53,"toa"],[11,[526.1,368.9,540.1,384.4],81,"toa"],[11,[526.1,392.0,540.1,407.5],93,"toa"],[11,[456.1,431.2,470.1,446.7],50,"toa"],[11,[477.1,431.2,491.1,446.7],79,"toa"],[11,[498.1,431.2,512.1,446.7],105,"toa"],[11,[519.1,431.2,540.1,446.7],124,"toa"],[11,[470.1,454.3,484.1,469.8],36,"toa"],[11,[491.1,454.3,512.1,469.8],164,"toa"],[11,[519.1,454.3,540.1,469.8],166,"toa"],[11,[526.1,539.7,540.1,555.2],92,"toa"],[11,[505.1,562.8,519.1,578.3],92,"toa"],[11,[526.1,562.8,540.1,578.3],93,"toa"],[11,[526.1,642.1,540.1,657.6],47,"toa"],[11,[491.1,665.2,512.1,680.7],126,"toa"],[11,[519.1,665.2,540.1,680.7],233,"toa"],[11,[526.1,688.3,540.1,703.8],57,"toa"],[12,[519.1,72.6,540.1,88.1],227,"toa"],[12,[463.1,95.7,477.1,111.2],51,"toa"],[12,[484.1,95.7,498.1,111.2],58,"toa"],[12,[505.1,95.7,519.1,111.2],88,"toa"],[12,[526.1,95.7,540.1,111.2],118,"toa"],[12,[519.1,118.8,540.1,134.3],236,"toa"],[12,[393.1,141.9,407.1,157.4],114,"toa"],[12,[414.1,141.9,428.1,157.4],123,"toa"],[12,[435.1,141.9,456.1,157.4],187,"toa"],[12,[463.1,141.9,484.1,157.4],233,"toa"],[12,[491.1,141.9,512.1,157.4],236,"toa"],[12,[519.1,141.9,540.1,157.4],237,"toa"],[12,[519.1,165.0,540.1,180.5],233,"toa"],[12,[393.1,380.1,407.1,395.6],113,"toa"],[12,[414.1,380.1,428.1,395.6],114,"toa"],[12,[435.1,380.1,456.1,395.6],187,"toa"],[12,[463.1,380.1,484.1,395.6],218,"toa"],[12,[491.1,380.1,512.1,395.6],219,"toa"],[12,[519.1,380.1,540.1,395.6],236,"toa"],[12,[393.1,451.5,407.1,467.0],113,"toa"],[12,[414.1,451.5,428.1,467.0],114,"toa"],[12,[435.1,451.5,456.1,467.0],187,"toa"],[12,[463.1,451.5,484.1,467.0],218,"toa"],[12,[491.1,451.5,512.1,467.0],219,"toa"],[12,[519.1,451.5,540.1,467.0],236,"toa"],[12,[372.1,539.0,386.1,554.5],110,"toa"],[12,[393.1,539.0,407.1,554.5],111,"toa"],[12,[414.1,539.0,428.1,554.5],114,"toa"],[12,[435.1,539.0,456.1,554.5],187,"toa"],[12,[463.1,539.0,484.1,554.5],218,"toa"],[12,[491.1,539.0,512.1,554.5],219,"toa"],[12,[519.1,539.0,540.1,554.5],236,"toa"],[12,[526.1,578.2,540.1,593.7],110,"toa"],[12,[526.1,633.5,540.1,649.0],110,"toa"],[13,[526.1,120.9,540.1,136.4],110,"toa"],[13,[526.1,160.1,540.1,175.6],112,"toa"],[13,[526.1,199.3,540.1,214.8],112,"toa"],[13,[498.1,238.5,512.1,254.0],67,"toa"],[13,[519.1,238.5,540.1,254.0],185,"toa"],[13,[526.1,293.8,540.1,309.3],110,"toa"],[30,[72.0,313.2,76.1,329.3],30,"fn",72.0],[30,[387.4,72.0,391.5,88.1],30,"fn",313.2],[36,[72.0,671.7,76.1,687.8],36,"fn",235.8],[36,[401.7,235.8,405.9,268.0],36,"fn",671.7],[47,[72.0,591.2,76.1,607.3],47,"fn",551.9],[47,[485.2,551.9,489.4,584.1],47,"fn",591.2],[51,[72.0,591.2,76.1,607.3],51,"fn",216.9],[51,[315.4,216.9,319.5,249.1],51,"fn",591.2],[51,[72.0,671.7,76.1,687.8],51,"fn",474.5],[51,[274.5,474.5,278.7,506.7],51,"fn",671.7],[56,[72.0,687.8,76.1,703.9],56,"fn",152.5],[56,[118.2,152.5,122.4,184.7],56,"fn",687.8],[61,[72.0,607.3,76.1,623.4],61,"fn",72.0],[61,[249.4,72.0,253.6,88.1],61,"fn",607.3],[67,[72.0,575.1,76.1,591.2],67,"fn",216.9],[67,[342.2,216.9,346.3,249.1],67,"fn",575.1],[69,[72.0,671.7,76.1,687.8],69,"fn",571.1],[69,[117.1,571.1,121.2,603.3],69,"fn",671.7],[74,[72.0,687.8,80.1,703.9],74,"fn",374.8],[74,[230.2,374.8,238.4,407.0],74,"fn",687.8],[77,[72.0,607.3,80.1,623.4],77,"fn",345.7],[77,[318.5,345.7,326.7,377.9],77,"fn",607.3],[78,[72.0,446.3,80.1,462.4],78,"fn",120.3],[78,[179.7,120.3,187.9,152.5],78,"fn",446.3],[80,[72.0,607.3,80.1,623.4],80,"fn",538.9],[80,[181.6,538.9,189.8,571.1],80,"fn",607.3],[89,[72.0,639.5,80.1,655.6],89,"fn",152.5],[89,[448.5,152.5,456.7,184.7],89,"fn",639.5],[102,[72.0,639.5,80.1,655.6],102,"fn",442.3],[102,[290.9,442.3,299.1,474.5],102,"fn",639.5],[103,[72.0,671.7,80.1,687.8],103,"fn",442.3],[103,[311.8,442.3,320.0,474.5],103,"fn",671.7],[110,[72.0,349.7,80.1,365.8],110,"fn",152.5],[110,[383.2,152.5,391.4,184.7],110,"fn",349.7],[119,[72.0,478.5,80.1,494.6],119,"fn",216.9],[119,[522.6,216.9,530.8,249.1],119,"fn",478.5],[124,[72.0,623.4,80.1,639.5],124,"fn",88.1],[124,[255.5,88.1,263.7,120.3],124,"fn",623.4],[125,[72.0,542.9,80.1,559.0],125,"fn",120.3],[125,[108.9,120.3,117.1,152.5],125,"fn",542.9],[125,[72.0,655.6,80.1,671.7],125,"fn",216.9],[125,[197.6,216.9,205.8,249.1],125,"fn",655.6],[127,[72.0,607.3,80.1,623.4],127,"fn",444.1],[127,[204.5,444.1,212.7,476.3],127,"fn",607.3],[129,[72.0,542.9,80.1,559.0],129,"fn",72.0],[129,[485.2,72.0,493.4,88.1],129,"fn",542.9],[129,[72.0,623.4,80.1,639.5],129,"fn",420.0],[129,[309.9,420.0,318.1,452.2],129,"fn",623.4],[130,[72.0,623.4,80.1,639.5],130,"fn",455.3],[130,[502.0,455.3,510.2,487.5],130,"fn",623.4],[131,[72.0,607.3,80.1,623.4],131,"fn",358.7],[131,[153.6,358.7,161.8,390.9],131,"fn",607.3],[132,[72.0,655.6,80.1,671.7],132,"fn",281.3],[132,[303.3,281.3,311.5,313.5],132,"fn",655.6],[133,[72.0,655.6,80.1,671.7],133,"fn",281.3],[133,[279.6,281.3,287.8,313.5],133,"fn",655.6],[148,[72.0,671.7,80.1,687.8],148,"fn",216.9],[148,[438.6,216.9,446.8,249.1],148,"fn",671.7],[153,[72.0,575.1,80.1,591.2],153,"fn",184.7],[153,[451.5,184.7,459.7,216.9],153,"fn",575.1],[164,[72.0,591.2,80.1,607.3],164,"fn",396.8],[164,[483.7,396.8,491.9,429.0],164,"fn",591.2],[166,[72.0,671.7,80.1,687.8],166,"fn",72.0],[166,[303.8,72.0,312.0,88.1],166,"fn",671.7],[167,[72.0,655.6,80.1,671.7],167,"fn",572.9],[167,[415.4,572.9,423.6,605.1],167,"fn",655.6],[173,[72.0,687.8,80.1,703.9],173,"fn",621.3],[173,[459.6,621.3,467.8,653.5],173,"fn",687.8],[185,[72.0,575.1,80.1,591.2],185,"fn",345.7],[185,[264.1,345.7,272.3,377.9],185,"fn",575.1],[192,[72.0,671.7,80.1,687.8],192,"fn",216.9],[192,[276.6,216.9,284.8,249.1],192,"fn",671.7],[193,[72.0,623.4,80.1,639.5],193,"fn",72.0],[193,[474.1,72.0,482.3,88.1],193,"fn",623.4],[216,[72.0,623.4,80.1,639.5],216,"fn",72.0],[216,[371.4,72.0,379.6,88.1],216,"fn",623.4],[218,[72.0,671.7,80.1,687.8],218,"fn",403.9],[218,[348.0,403.9,356.2,436.1],218,"fn",671.7]]}</script>
+<script type="module">
+const D = JSON.parse(document.getElementById('brief-data').textContent);
+const W = D.w, H = D.h, N = D.labels.length;
+const $ = (s) => document.querySelector(s);
+const ZOOMS = [1, 1.25, 1.5, 2, 2.5, 3];
+const VZOOMS = [1, 1.5, 2, 3];
+const S = { z: 0, vz: 0, cur: 0, pageW: 0, pageH: 0, gap: 14, v: null, opener: null };
+const labelOf = (i) => (D.labels[i] ? 'p. ' + D.labels[i] : 'Cover');
+const PA_BOOKS = Object.keys(D.files).filter((k) => D.files[k].kind === 'Pa');
+const RA_PARTS = Object.keys(D.files).filter((k) => D.files[k].kind === 'Ra');
+
+function recLabel(fk, p) {
+  const f = D.files[fk];
+  if (f.kind === 'Ex') return f.labels[p - 1];
+  if (f.kind === 'Pa') return p <= f.skip ? (p === 1 ? 'Book ' + fk.slice(2) + ' cover' : 'Book ' + fk.slice(2) + ' index') : 'Pa' + (f.first + p - f.skip - 1);
+  if (f.kind === 'Ra') return 'Ra' + (f.first + p - 1);
+  return f.short + ' p. ' + p;
+}
+
+/* ---------- the brief's pages, cites and jumps ---------- */
+const pagesEl = $('#pages');
+const pageEls = [], layers = [];
+for (let i = 0; i < N; i++) {
+  const pg = document.createElement('div');
+  pg.className = 'page'; pg.dataset.i = i;
+  const ph = document.createElement('div'); ph.className = 'ph'; ph.textContent = labelOf(i);
+  const layer = document.createElement('div'); layer.className = 'layer';
+  pg.append(ph, layer); pagesEl.append(pg); pageEls.push(pg); layers.push(layer);
+}
+const pct = (v, t) => (100 * v / t).toFixed(3) + '%';
+function place(el, r, padY) {
+  el.style.left = pct(r[0], W); el.style.top = pct(r[1] - padY, H);
+  el.style.width = pct(r[2] - r[0], W); el.style.height = pct(r[3] - r[1] + 2 * padY, H);
+}
+const citeButtons = new Map();
+D.cites.forEach((c, ci) => {
+  const [pi, rects, fk, tp, text] = c;
+  const list = [];
+  for (const r of rects) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cite'; b.dataset.c = ci;
+    b.setAttribute('aria-label', text + ': open ' + recLabel(fk, tp));
+    place(b, r, 0.8); layers[pi].append(b); list.push(b);
+  }
+  citeButtons.set(ci, list);
+});
+D.jumps.forEach((j, ji) => {
+  const [pi, r, tgt, kind] = j;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'jump ' + kind; b.dataset.j = ji;
+  b.setAttribute('aria-label', kind === 'fn' ? 'Go to the footnote' : 'Go to brief ' + labelOf(tgt));
+  place(b, r, kind === 'toc' ? 1 : 0.8); layers[pi].append(b);
+});
+pagesEl.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.c !== undefined) openCite(+b.dataset.c, b);
+  else if (b.dataset.j !== undefined) doJump(+b.dataset.j);
+});
+
+/* ---------- sizing, zoom and position ---------- */
+const desk = $('#desk'), topbar = $('#topbar');
+const headerBottom = () => topbar.getBoundingClientRect().bottom;
+const pagesTop = () => pagesEl.getBoundingClientRect().top + scrollY;
+function fitWidth() {
+  const cs = getComputedStyle(desk);
+  const inner = desk.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  return Math.max(200, Math.min(inner, 860));
+}
+function anchorNow() {
+  const y = scrollY + headerBottom() + 10 - pagesTop();
+  const i = Math.max(0, Math.min(N - 1, Math.floor(y / (S.pageH + S.gap))));
+  return { i, frac: S.pageH ? (y - i * (S.pageH + S.gap)) / S.pageH : 0 };
+}
+function layout(keep) {
+  const a = keep && S.pageH ? anchorNow() : null;
+  document.documentElement.style.setProperty('--top', topbar.offsetHeight + 'px');
+  S.pageW = Math.round(fitWidth() * ZOOMS[S.z]);
+  S.pageH = Math.round(S.pageW * H / W);
+  document.documentElement.style.setProperty('--page-w', S.pageW + 'px');
+  document.documentElement.style.setProperty('--page-h', S.pageH + 'px');
+  $('#zval').textContent = Math.round(ZOOMS[S.z] * 100) + '%';
+  $('#zout').disabled = S.z === 0; $('#zin').disabled = S.z === ZOOMS.length - 1;
+  if (a) scrollTo(0, pagesTop() + a.i * (S.pageH + S.gap) + a.frac * S.pageH - headerBottom() - 10);
+  updateCur(); pump();
+}
+function updateCur() {
+  const y = scrollY + headerBottom() + (innerHeight - headerBottom()) * 0.25 - pagesTop();
+  const i = Math.max(0, Math.min(N - 1, Math.floor(y / (S.pageH + S.gap))));
+  if (i !== S.cur || $('#pageno').textContent !== labelOf(i)) { S.cur = i; $('#pageno').textContent = labelOf(i); }
+}
+let ticking = false;
+addEventListener('scroll', () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => { ticking = false; updateCur(); });
+}, { passive: true });
+function scrollToPage(i, yPt) {
+  let y = pagesTop() + i * (S.pageH + S.gap) - headerBottom() - 10;
+  if (yPt != null) y += (yPt / H) * S.pageH - (innerHeight - headerBottom()) * 0.3;
+  scrollTo(0, Math.max(0, y));
+  updateCur();
+}
+function flash(i) {
+  const el = pageEls[i]; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+function doJump(ji) {
+  const [, , tgt, kind, y] = D.jumps[ji];
+  scrollToPage(tgt, kind === 'fn' ? y : null);
+  if (kind !== 'fn') flash(tgt);
+}
+$('#zin').addEventListener('click', () => { if (S.z < ZOOMS.length - 1) { S.z++; layout(true); } });
+$('#zout').addEventListener('click', () => { if (S.z > 0) { S.z--; layout(true); } });
+
+/* ---------- rendering the brief (only the pages near the screen) ---------- */
+let pdfjs = null, brief = null;
+const OPTS = { isEvalSupported: false, disableAutoFetch: true, rangeChunkSize: 262144 };
+const want = new Set(), done = new Map();
+let rendering = -1;
+const io = new IntersectionObserver((ents) => {
+  for (const e of ents) {
+    const i = +e.target.dataset.i;
+    if (e.isIntersecting) want.add(i);
+    else { want.delete(i); if (i !== rendering) drop(i); }
+  }
+  pump();
+}, { rootMargin: '150% 0px 150% 0px' });
+pageEls.forEach((p) => io.observe(p));
+let busy = false;
+async function pump() {
+  if (busy || !brief) return;
+  busy = true;
+  try {
+    for (;;) {
+      const todo = [...want].filter((i) => done.get(i) !== S.pageW);
+      if (!todo.length) break;
+      todo.sort((a, b) => Math.abs(a - S.cur) - Math.abs(b - S.cur));
+      await renderBrief(todo[0]);
+    }
+  } finally { busy = false; }
+  for (const i of [...done.keys()]) if (!want.has(i)) drop(i);
+}
+async function renderBrief(i) {
+  const w = S.pageW;
+  rendering = i;
+  try {
+    const page = await brief.getPage(i + 1);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let scale = (w * dpr) / W;
+    const MAX = 6e6;
+    if (W * H * scale * scale > MAX) scale = Math.sqrt(MAX / (W * H));
+    const vp = page.getViewport({ scale });
+    const cv = document.createElement('canvas');
+    cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+    await page.render({ canvasContext: cv.getContext('2d', { alpha: false }), viewport: vp }).promise;
+    rendering = -1;
+    if (!want.has(i)) { cv.width = 0; cv.height = 0; drop(i); return; }
+    const pg = pageEls[i], old = pg.querySelector('canvas');
+    if (old) { old.width = 0; old.height = 0; old.remove(); }
+    pg.insertBefore(cv, pg.querySelector('.layer'));
+  } catch (err) {
+    pageEls[i].querySelector('.ph').textContent = 'This page did not load. Reload the page to try again.';
+  }
+  rendering = -1;
+  done.set(i, w);
+}
+function drop(i) {
+  const cv = pageEls[i].querySelector('canvas');
+  if (cv) { cv.width = 0; cv.height = 0; cv.remove(); }
+  done.delete(i);
+}
+
+/* ---------- the record viewer ---------- */
+const viewer = $('#viewer'), vBody = $('#v-body'), vPage = $('#v-page'), vStatus = $('#v-status');
+const docs = new Map();
+function getDoc(key, url) {
+  let e = docs.get(key);
+  if (!e) {
+    const task = pdfjs.getDocument({ url, ...OPTS });
+    e = { task, promise: task.promise, used: 0, onProg: null };
+    task.onProgress = (p) => { if (e.onProg) e.onProg(p); };
+    e.promise.catch(() => { if (docs.get(key) === e) docs.delete(key); });
+    docs.set(key, e);
+  }
+  e.used = performance.now();
+  if (docs.size > 3) {
+    const [oldKey, old] = [...docs.entries()].filter(([k]) => k !== key).sort((a, b) => a[1].used - b[1].used)[0];
+    docs.delete(oldKey); old.task.destroy();
+  }
+  return e;
+}
+/* a volume can be one file, or several files in page order (the Exhibit Book) */
+function locate(fk, p) {
+  const f = D.files[fk];
+  const seg = f.segs ? f.segs.find((s) => p >= s[1] && p <= s[2]) : null;
+  return seg ? { key: fk + '#' + seg[1], url: seg[0], inner: p - seg[1] + 1 } : { key: fk, url: f.path, inner: p };
+}
+function setStatus(text, isErr) {
+  vStatus.classList.toggle('err', !!isErr);
+  vStatus.replaceChildren();
+  if (!text) return;
+  const p = document.createElement('div'); p.textContent = text; vStatus.append(p);
+  if (isErr) {
+    const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Try again';
+    b.addEventListener('click', () => showRecord(true)); vStatus.append(b);
+  }
+}
+function isSplit() { return matchMedia('(min-width: 1100px)').matches; }
+function openRecord(fk, p, from) {
+  S.v = { fk, p, from };
+  const wasOpen = !viewer.hidden;
+  viewer.hidden = false;
+  document.body.classList.add('viewer-open');
+  const split = isSplit();
+  if (split !== document.body.classList.contains('split')) { document.body.classList.toggle('split', split); layout(true); }
+  showRecord(true);
+  if (!wasOpen) $('#v-close').focus({ preventScroll: true });
+}
+function openCite(ci, btn) {
+  const [pi, , fk, tp, text] = D.cites[ci];
+  document.querySelectorAll('.cite.on').forEach((b) => b.classList.remove('on'));
+  for (const b of citeButtons.get(ci)) b.classList.add('on');
+  S.opener = btn;
+  openRecord(fk, tp, { text, page: tp, fk, brief: labelOf(pi) });
+}
+function closeViewer() {
+  viewer.hidden = true;
+  document.body.classList.remove('viewer-open');
+  document.querySelectorAll('.cite.on').forEach((b) => b.classList.remove('on'));
+  if (document.body.classList.contains('split')) { document.body.classList.remove('split'); layout(true); }
+  if (S.opener && document.contains(S.opener)) S.opener.focus({ preventScroll: true });
+  S.v = null;
+}
+let vtoken = 0;
+async function showRecord(newPage) {
+  if (!S.v) return;
+  const { fk, p, from } = S.v, f = D.files[fk], t = ++vtoken;
+  $('#v-tab').textContent = f.kind === 'T' ? f.short + ' ' + p : recLabel(fk, p);
+  $('#v-name').textContent = f.name;
+  $('#v-sub').textContent = (f.kind === 'Ex' && f.notes[p - 1] ? f.notes[p - 1] : f.sub) + (f.kind === 'Ex' ? ' · book page ' : ' · PDF page ') + p + ' of ' + f.pages;
+  $('#v-count').textContent = f.kind === 'T' ? 'Page ' + p + ' of ' + f.pages : recLabel(fk, p);
+  $('#v-prev').disabled = p <= 1; $('#v-next').disabled = p >= f.pages;
+  $('#v-num-label').textContent = f.kind === 'Pa' ? 'Go to Pa' : f.kind === 'Ra' ? 'Go to Ra' : f.kind === 'Ex' ? 'Go to Exh.' : 'Go to page';
+  $('#v-num').placeholder = f.kind === 'Pa' ? '571' : f.kind === 'Ra' ? '771' : f.kind === 'Ex' ? 'A-12' : String(Math.min(89, f.pages));
+  $('#v-num').inputMode = f.kind === 'Ex' ? 'text' : 'numeric';
+  $('#v-zout').disabled = S.vz === 0; $('#v-zin').disabled = S.vz === VZOOMS.length - 1;
+  const cited = $('#v-cited');
+  if (from) {
+    cited.hidden = false; cited.replaceChildren();
+    const lead = document.createElement('span');
+    lead.append('Cited as ');
+    const code = document.createElement('code'); code.textContent = from.text; lead.append(code, ' on brief ' + from.brief);
+    cited.append(lead);
+    if (fk !== from.fk || p !== from.page) {
+      const back = document.createElement('button'); back.type = 'button'; back.className = 'linkish'; back.textContent = 'Back to the cited page';
+      back.addEventListener('click', () => { S.v.fk = from.fk; S.v.p = from.page; showRecord(true); });
+      cited.append(back);
+    }
+  } else { cited.hidden = true; }
+  if (newPage) { delete vPage.dataset.shown; const old = vPage.querySelector('canvas'); if (old) { old.width = 0; old.height = 0; old.remove(); } }
+  const loc = locate(fk, p);
+  const e = getDoc(loc.key, loc.url);
+  setStatus('Loading ' + f.short + '…');
+  e.onProg = (pr) => { if (t === vtoken && pr.total) setStatus('Loading ' + f.short + '… ' + Math.min(100, Math.round(100 * pr.loaded / pr.total)) + '%'); };
+  try {
+    const doc = await e.promise; if (t !== vtoken) return;
+    const page = await doc.getPage(loc.inner); if (t !== vtoken) return;
+    const base = page.getViewport({ scale: 1 });
+    const cs = getComputedStyle(vBody);
+    const avail = vBody.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const cssW = Math.max(160, Math.floor(avail * VZOOMS[S.vz]));
+    const cssH = Math.round(cssW * base.height / base.width);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let scale = cssW * dpr / base.width;
+    const MAX = 8e6;
+    if (base.width * base.height * scale * scale > MAX) scale = Math.sqrt(MAX / (base.width * base.height));
+    const vp = page.getViewport({ scale });
+    const cv = document.createElement('canvas');
+    cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+    await page.render({ canvasContext: cv.getContext('2d', { alpha: false }), viewport: vp }).promise;
+    if (t !== vtoken) { cv.width = 0; cv.height = 0; return; }
+    const ratio = vBody.scrollHeight > vBody.clientHeight ? vBody.scrollTop / (vBody.scrollHeight - vBody.clientHeight) : 0;
+    vPage.style.width = cssW + 'px'; vPage.style.height = cssH + 'px';
+    const old = vPage.querySelector('canvas'); if (old) { old.width = 0; old.height = 0; old.remove(); }
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', f.name + ', ' + recLabel(fk, p));
+    vPage.append(cv);
+    vPage.dataset.shown = fk + ':' + p;
+    setStatus('');
+    if (newPage) { vBody.scrollTop = 0; vBody.scrollLeft = 0; }
+    else vBody.scrollTop = ratio * (vBody.scrollHeight - vBody.clientHeight);
+  } catch (err) {
+    if (t === vtoken) setStatus('This part of the record did not load. Check your connection and try again.', true);
+  }
+}
+function goRecord(fk, p) { const v = $('#v-msg'); v.hidden = true; S.v.fk = fk; S.v.p = p; showRecord(true); }
+$('#v-prev').addEventListener('click', () => { if (S.v && S.v.p > 1) goRecord(S.v.fk, S.v.p - 1); });
+$('#v-next').addEventListener('click', () => { if (S.v && S.v.p < D.files[S.v.fk].pages) goRecord(S.v.fk, S.v.p + 1); });
+$('#v-close').addEventListener('click', closeViewer);
+$('#v-zin').addEventListener('click', () => { if (S.vz < VZOOMS.length - 1) { S.vz++; showRecord(false); } });
+$('#v-zout').addEventListener('click', () => { if (S.vz > 0) { S.vz--; showRecord(false); } });
+$('#v-go').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const msg = $('#v-msg'), f = D.files[S.v.fk];
+  const fail = (t) => { msg.textContent = t; msg.hidden = false; };
+  if (f.kind === 'Ex') {
+    const s = $('#v-num').value.trim().replace(/^(exh(ibit)?\.?)\s*/i, '');
+    const m = s.match(/^([a-e])\s*-?\s*(\d{1,3})?$/i);
+    if (m) {
+      const part = f.parts[m[1].toUpperCase()];
+      const pg = m[2] ? part[1] + parseInt(m[2], 10) - 1 : part[0];
+      if (pg > part[2]) return fail('Exhibit ' + m[1].toUpperCase() + ' runs ' + m[1].toUpperCase() + '-1 to ' + m[1].toUpperCase() + '-' + (part[2] - part[0] + 1) + '.');
+      goRecord(S.v.fk, pg); $('#v-num').value = ''; return;
+    }
+    if (/^\d+$/.test(s) && +s >= 1 && +s <= f.pages) { goRecord(S.v.fk, +s); $('#v-num').value = ''; return; }
+    return fail('Type an exhibit page like A-12, or a PDF page from 1 to ' + f.pages + '.');
+  }
+  const raw = $('#v-num').value.trim().replace(/^(pa|ra|p\.?|page)\s*/i, '');
+  const n = parseInt(raw, 10);
+  if (!/^\d+$/.test(raw)) return fail('Type a number.');
+  if (f.kind === 'Pa') {
+    const k = PA_BOOKS.find((b) => n >= D.files[b].first && n <= D.files[b].first + D.files[b].pages - D.files[b].skip - 1);
+    if (!k) return fail('The Petitioner’s Appendix runs Pa1 to Pa1269.');
+    goRecord(k, n - D.files[k].first + D.files[k].skip + 1);
+  } else if (f.kind === 'Ra') {
+    const k = RA_PARTS.find((b) => n >= D.files[b].first && n <= D.files[b].first + D.files[b].pages - 1);
+    if (!k) return fail('The Respondent’s Appendix runs Ra1 to Ra996.');
+    goRecord(k, n - D.files[k].first + 1);
+  } else {
+    if (n < 1 || n > f.pages) return fail(f.short + ' has pages 1 to ' + f.pages + '.');
+    goRecord(S.v.fk, n);
+  }
+  $('#v-num').value = '';
+});
+
+/* ---------- go to a page of the brief ---------- */
+const pop = $('#pop'), pageBtn = $('#page-btn');
+const findLabel = (s) => D.labels.findIndex((l) => l && l.toLowerCase() === s);
+const QUICK = [['Cover', 0], ['Table of Contents', findLabel('i')], ['Table of Authorities', findLabel('ix')],
+  ['Index to Appendix', findLabel('xiv')], ['Preliminary Statement', findLabel('1')]];
+for (const [name, i] of QUICK) {
+  if (i < 0) continue;
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.type = 'button'; b.innerHTML = '<span></span><span class="pg"></span>';
+  b.firstChild.textContent = name; b.lastChild.textContent = labelOf(i);
+  b.addEventListener('click', () => { togglePop(false); scrollToPage(i); flash(i); });
+  li.append(b); $('#quick').append(li);
+}
+function togglePop(open) {
+  pop.hidden = !open; pageBtn.setAttribute('aria-expanded', String(open));
+  if (open) { $('#goto-msg').textContent = ''; $('#goto-input').value = ''; $('#goto-input').focus({ preventScroll: true }); }
+}
+pageBtn.addEventListener('click', () => togglePop(pop.hidden));
+document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && !pageBtn.contains(e.target)) togglePop(false); });
+$('#goto-form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const s = $('#goto-input').value.trim().toLowerCase().replace(/^(p\.?|page)\s*/, '');
+  const i = s === 'cover' ? 0 : findLabel(s);
+  if (i < 0) { $('#goto-msg').textContent = 'The brief has pages i to xxiv and 1 to ' + D.labels[N - 1] + '.'; return; }
+  togglePop(false); scrollToPage(i); flash(i);
+});
+$('#contents-btn').addEventListener('click', () => { const i = findLabel('i'); scrollToPage(i); flash(i); });
+
+/* ---------- the record list ---------- */
+const sheet = $('#sheet');
+function buildVols() {
+  const vols = $('#vols');
+  const groups = [['Transcripts', (f) => f.kind === 'T'], ['Petitioner’s Appendix', (f) => f.kind === 'Pa'], ['Respondent’s Appendix', (f) => f.kind === 'Ra']];
+  for (const [title, test] of groups) {
+    const h = document.createElement('h3'); h.textContent = title; vols.append(h);
+    for (const [fk, f] of Object.entries(D.files)) {
+      if (!test(f)) continue;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'vol';
+      const code = document.createElement('span'); code.className = 'code';
+      const what = document.createElement('span'); what.className = 'what';
+      const meta = document.createElement('span'); meta.className = 'meta';
+      if (f.kind === 'T') { code.textContent = f.short; what.textContent = f.name.split(' · ')[1]; meta.textContent = f.sub + ' · ' + f.pages + ' pp.'; }
+      else if (f.kind === 'Pa') { code.textContent = 'Book ' + fk.slice(2); what.textContent = f.sub; meta.textContent = f.pages + ' pp.'; }
+      else { code.textContent = 'Ra'; what.textContent = f.sub; meta.textContent = f.pages + ' pp.'; }
+      b.append(code, what, meta);
+      b.addEventListener('click', () => { sheet.hidden = true; S.opener = $('#record-btn'); openRecord(fk, 1, null); });
+      vols.append(b);
+    }
+  }
+  const ex = Object.keys(D.files).find((k) => D.files[k].kind === 'Ex');
+  if (ex) {
+    const h = document.createElement('h3'); h.textContent = 'Exhibit Book'; vols.append(h);
+    for (const [L, [tab, first, last, title]] of Object.entries(D.files[ex].parts)) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'vol';
+      const code = document.createElement('span'); code.className = 'code'; code.textContent = 'Exh. ' + L;
+      const what = document.createElement('span'); what.className = 'what'; what.textContent = title;
+      const meta = document.createElement('span'); meta.className = 'meta'; meta.textContent = (last - tab + 1) + ' pp.';
+      b.append(code, what, meta);
+      b.addEventListener('click', () => { sheet.hidden = true; S.opener = $('#record-btn'); openRecord(ex, tab, null); });
+      vols.append(b);
+    }
+  }
+}
+buildVols();
+$('#record-btn').addEventListener('click', () => { sheet.hidden = false; $('#sheet-close').focus({ preventScroll: true }); });
+$('#sheet-close').addEventListener('click', () => { sheet.hidden = true; $('#record-btn').focus({ preventScroll: true }); });
+sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.hidden = true; });
+
+/* ---------- keys and resizing ---------- */
+document.addEventListener('keydown', (e) => {
+  const typing = e.target.closest && e.target.closest('input');
+  if (e.key === 'Escape') {
+    if (!pop.hidden) togglePop(false);
+    else if (!sheet.hidden) sheet.hidden = true;
+    else if (!viewer.hidden) closeViewer();
+  } else if (!viewer.hidden && !typing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    e.preventDefault(); (e.key === 'ArrowRight' ? $('#v-next') : $('#v-prev')).click();
+  }
+});
+let rz = 0, lastW = innerWidth;
+addEventListener('resize', () => {
+  clearTimeout(rz);
+  rz = setTimeout(() => {
+    if (!viewer.hidden) document.body.classList.toggle('split', isSplit());
+    if (innerWidth !== lastW || !viewer.hidden) { lastW = innerWidth; layout(true); if (!viewer.hidden) showRecord(false); }
+  }, 150);
+});
+
+/* ---------- start ---------- */
+layout(false);
+const PDFJS_CDNS = [
+  new URL('vendor/pdfjs/', document.baseURI).href,
+  'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/',
+  'https://unpkg.com/pdfjs-dist@4.10.38/legacy/build/',
+];
+try {
+  let lastErr = null;
+  for (const base of PDFJS_CDNS) {
+    try {
+      pdfjs = await import(base + 'pdf.min.mjs');
+      pdfjs.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.mjs';
+      break;
+    } catch (err) { lastErr = err; pdfjs = null; }
+  }
+  if (!pdfjs) throw lastErr;
+  brief = await pdfjs.getDocument({ url: 'brief/traverse.pdf', ...OPTS }).promise;
+  window.__briefReady = true;
+  pump();
+} catch (err) {
+  const note = $('#note'); note.classList.add('err');
+  note.firstElementChild.textContent = 'The brief did not load. Check your connection and reload the page.';
+  window.__briefError = String(err);
+}
+</script>
+
+</body></html>
